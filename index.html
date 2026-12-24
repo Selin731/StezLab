@@ -258,7 +258,13 @@ renderAll();
     SUPABASE_KEY
   );
 
-console.log("StezLab Supabase bağlantısı hazır:", !!supabaseClient);
+supabaseClient
+  .from("profiles")
+  .select("id")
+  .limit(1)
+  .then(({ data, error }) => {
+    alert(error ? "Bağlantı hatası: " + error.message : "Supabase bağlantısı başarılı!");
+  });
 </script>
 
 </body>
