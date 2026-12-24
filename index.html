@@ -418,7 +418,21 @@ document.getElementById('loginButton').onclick = async () => {
   authScreen.style.display = 'none';
 await loadStezLabName();
 };
+document.getElementById('logoutButton').onclick = async () => {
+  const confirmLogout = confirm('Oturumunu kapatmak istediğine emin misin?');
 
+  if (!confirmLogout) return;
+
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    alert('Çıkış yapılamadı: ' + error.message);
+    return;
+  }
+
+  window.stezlabDisplayName = '';
+  authScreen.style.display = 'flex';
+};
 // OTURUM KONTROLÜ
 supabaseClient.auth.onAuthStateChange((event, session) => {
   if (session) {
