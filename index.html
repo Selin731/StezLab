@@ -74,6 +74,56 @@ footer{color:#68625c;font-size:11px;padding:25px 0}
 </style>
 </head>
 <body>
+ 
+<div id="authScreen" style="position:fixed;inset:0;z-index:99;background:#101010;display:flex;align-items:center;justify-content:center;padding:22px;overflow-y:auto;">
+  <div style="width:100%;max-width:420px;background:#191919;border:1px solid #303030;border-radius:16px;padding:26px;margin:auto;">
+    <div style="font-size:32px;font-weight:850;letter-spacing:-1.5px;background:linear-gradient(100deg,#ff6427,#ffb14d);background-clip:text;color:transparent;">StezLab.</div>
+    <p style="color:#99928b;font-size:11px;letter-spacing:2px;">RESEARCH WORKSPACE</p>
+
+    <div id="loginPanel">
+      <h2 style="color:#f2eee9;margin-top:30px;">Araştırma alanına hoş geldin.</h2>
+      <p style="color:#99928b;font-size:13px;">Çalışmalarına devam etmek için giriş yap.</p>
+
+      <div class="field">
+        <label>E-posta veya kullanıcı adı</label>
+        <input id="loginIdentity" placeholder="E-posta veya kullanıcı adın">
+      </div>
+      <div class="field">
+        <label>Şifre</label>
+        <input id="loginPassword" type="password" placeholder="Şifren">
+      </div>
+      <button class="btn primary" id="loginButton" style="width:100%;margin-top:12px;">Giriş yap</button>
+      <p style="color:#99928b;font-size:12px;text-align:center;margin-top:20px;">Henüz hesabın yok mu? <button id="showRegister" style="background:none;border:0;color:#ff995d;">Hesap oluştur</button></p>
+    </div>
+
+    <div id="registerPanel" style="display:none;">
+      <h2 style="color:#f2eee9;margin-top:30px;">Kendi çalışma alanını oluştur.</h2>
+      <p style="color:#99928b;font-size:13px;">StezLab'e katıl ve araştırmalarını düzenle.</p>
+
+      <div class="field">
+        <label>Adın</label>
+        <input id="registerName" placeholder="Adın ve soyadın">
+      </div>
+      <div class="field">
+        <label>Kullanıcı adı</label>
+        <input id="registerUsername" placeholder="Kullanıcı adın">
+      </div>
+      <div class="field">
+        <label>E-posta</label>
+        <input id="registerEmail" type="email" placeholder="E-posta adresin">
+      </div>
+      <div class="field">
+        <label>Şifre</label>
+        <input id="registerPassword" type="password" placeholder="En az 6 karakter">
+      </div>
+      <button class="btn primary" id="registerButton" style="width:100%;margin-top:12px;">Hesap oluştur</button>
+      <p style="color:#99928b;font-size:12px;text-align:center;margin-top:20px;">Zaten hesabın var mı? <button id="showLogin" style="background:none;border:0;color:#ff995d;">Giriş yap</button></p>
+    </div>
+
+    <p id="authMessage" style="color:#ff995d;font-size:13px;margin-top:16px;"></p>
+  </div>
+</div>
+
 <div class="layout">
 <aside>
   <div class="logo">StezLab<span style="color:#ff8b3d">.</span></div>
