@@ -246,5 +246,16 @@ function addSource(){
 }
 renderAll();
 </script>
+ 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+  const SUPABASE_URL = "https://btcuchdjzftfeftipcsk.supabase.co/rest/v1/";
+  const SUPABASE_KEY = "sb_publishable_r3efGBd0o9yT7DrlM4HD-A_EEMOlB9R";
+
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
 </body>
 </html>
