@@ -245,7 +245,7 @@ function showPage(page){
  ['dashboard','projectsPage','sourcesPage','detailPage'].forEach(id=>document.getElementById(id).classList.add('hidden'));
  document.getElementById(page==='dashboard'?'dashboard':page==='projects'?'projectsPage':'sourcesPage').classList.remove('hidden');
  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
- document.getElementById('pageTitle').textContent=page==='dashboard'?'Araştırma merkezine hoş geldin.':page==='projects'?'Araştırma projelerin':'Akademik kaynakların';
+ document.getElementById('pageTitle').textContent=page==='dashboard'?(window.stezlabDisplayName?`Merhaba, ${window.stezlabDisplayName}.`:'Araştırma merkezine hoş geldin.'):page==='projects'?'Araştırma projelerin':'Akademik kaynakların';
  document.getElementById('pageSub').textContent=page==='dashboard'?'Fikirlerini, projelerini ve akademik kaynaklarını tek yerde yönet.':page==='projects'?'Her araştırma için ayrı bir çalışma alanı.':'Kaynaklarını projelerinle ilişkili şekilde düzenle.';
  document.getElementById('topAdd').textContent=page==='sources'?'＋ Kaynak ekle':'＋ Yeni proje';
 }
