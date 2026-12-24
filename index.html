@@ -258,13 +258,7 @@ renderAll();
     SUPABASE_KEY
   );
 
-supabaseClient
-  .from("profiles")
-  .select("id")
-  .limit(1)
-  .then(({ data, error }) => {
-    alert(error ? "Bağlantı hatası: " + error.message : "Supabase bağlantısı başarılı!");
-  });
+ 
 </script>
 
 </body>
