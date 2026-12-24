@@ -439,18 +439,7 @@ document.getElementById('confirmLogout').onclick = async () => {
   authScreen.style.display = 'flex';
 };
 
-  if (!confirmLogout) return;
-
-  const { error } = await supabaseClient.auth.signOut();
-
-  if (error) {
-    alert('Çıkış yapılamadı: ' + error.message);
-    return;
-  }
-
-  window.stezlabDisplayName = '';
-  authScreen.style.display = 'flex';
-};
+  
 // OTURUM KONTROLÜ
 supabaseClient.auth.onAuthStateChange((event, session) => {
   if (session) {
