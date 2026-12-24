@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>StezLab — Research Workspace</title>
+<style>
+:root{--bg:#101010;--panel:#191919;--panel2:#202020;--line:#303030;--text:#f2eee9;--muted:#99928b;--orange:#ff762e;--orange2:#ffad55}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.layout{display:flex;min-height:100vh}
+aside{width:235px;border-right:1px solid var(--line);padding:28px 18px;flex-shrink:0}
+.logo{font-size:27px;font-weight:850;letter-spacing:-1.5px;background:linear-gradient(100deg,#ff6427,#ffb14d);background-clip:text;color:transparent;margin:0 0 8px}
+.tagline{font-size:11px;color:var(--muted);letter-spacing:2px;margin-bottom:40px}
+.nav-label{font-size:10px;color:#777;letter-spacing:1.8px;margin:25px 10px 10px}
+.nav button{display:block;width:100%;border:0;background:transparent;color:#aaa;text-align:left;padding:12px;border-radius:8px;margin:3px 0}
+.nav button.active,.nav button:hover{background:#29221e;color:#ff995d}
+.main{flex:1;min-width:0;padding:34px 5%;max-width:1500px;margin:auto;width:100%}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:38px}
+.eyebrow{color:var(--orange);font-size:11px;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:30px;letter-spacing:-1px;margin:8px 0}
+.sub{color:var(--muted);font-size:13px}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:11px 16px;border-radius:8px}
+.btn.primary{background:linear-gradient(110deg,#f56a2b,#ff9848);border:0;color:#17110d;font-weight:750}
+.btn.small{padding:7px 10px;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}
+.stat,.section,.project,.source{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.stat{padding:20px}
+.stat span{color:var(--muted);font-size:12px}
+.stat strong{display:block;font-size:29px;margin-top:12px}
+.section{padding:22px;margin-bottom:22px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+h2{font-size:17px;margin:0}
+h3{font-size:15px;margin:0 0 8px}
+.muted{color:var(--muted);font-size:12px}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.project{padding:18px;cursor:pointer;transition:.2s}
+.project:hover{border-color:#a8542d;transform:translateY(-2px)}
+.project .count{color:var(--orange2);font-size:12px;margin-top:18px}
+.project p{font-size:12px;color:var(--muted);line-height:1.6}
+.empty{border:1px dashed #414141;border-radius:10px;padding:28px;text-align:center;color:var(--muted);font-size:13px;grid-column:1/-1}
+.hidden{display:none!important}
+.field{display:flex;flex-direction:column;gap:7px;margin:13px 0}
+.field label{font-size:12px;color:#c5bdb5}
+.field input,.field textarea,.field select{width:100%;background:#111;border:1px solid #383838;border-radius:8px;padding:12px;color:var(--text);outline:none}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--orange)}
+.field textarea{min-height:75px;resize:vertical}
+.modal{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
+.modal-box{width:min(520px,100%);max-height:90vh;overflow:auto;background:#1b1b1b;border:1px solid #444;border-radius:14px;padding:23px}
+.modal-head{display:flex;justify-content:space-between;align-items:center}
+.close{background:none;border:0;color:#aaa;font-size:23px}
+.actions{display:flex;gap:9px;justify-content:flex-end;margin-top:18px}
+.source{padding:16px;margin:10px 0}
+.source-title{font-weight:700;margin-bottom:8px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pill{font-size:10px;color:#ffb17c;background:#38251c;padding:5px 8px;border-radius:20px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+.toolbar input{flex:1;min-width:160px;background:#111;border:1px solid var(--line);padding:10px;border-radius:8px;color:white}
+.back{color:var(--orange2);background:none;border:0;padding:0;margin-bottom:18px}
+footer{color:#68625c;font-size:11px;padding:25px 0}
+@media(max-width:700px){
+ .layout{display:block}aside{width:100%;padding:17px 18px;border-right:0;border-bottom:1px solid var(--line)}
+ .logo{font-size:25px;margin:0}.tagline{margin:3px 0 13px}
+ .nav-label{display:none}.nav{display:flex;gap:5px;overflow-x:auto}
+ .nav button{white-space:nowrap;width:auto;padding:9px 12px;font-size:12px}
+ .main{padding:25px 17px}.top{align-items:flex-start;flex-direction:column;margin-bottom:25px}
+ h1{font-size:26px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:23px}
+ .stat span{font-size:10px}.projects{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="logo">StezLab<span style="color:#ff8b3d">.</span></div>
+  <div class="tagline">RESEARCH WORKSPACE</div>
+  <div class="nav-label">ÇALIŞMA ALANI</div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard">⌂ Ana panel</button>
+    <button data-page="projects">▤ Projeler</button>
+    <button data-page="sources">▧ Kaynaklar</button>
+  </nav>
+</aside>
+<main class="main">
+  <div class="top">
+    <div><div class="eyebrow">ACADEMIC RESEARCH SPACE</div><h1 id="pageTitle">Araştırma merkezine hoş geldin.</h1><div class="sub" id="pageSub">Fikirlerini, projelerini ve akademik kaynaklarını tek yerde yönet.</div></div>
+    <button class="btn primary" id="topAdd">＋ Yeni proje</button>
+  </div>
+
+  <div id="dashboard">
+    <div class="stats">
+      <div class="stat"><span>AKTİF PROJELER</span><strong id="projectCount">0</strong></div>
+      <div class="stat"><span>TOPLAM KAYNAK</span><strong id="sourceCount">0</strong></div>
+      <div class="stat"><span>DEĞERLENDİRİLEN</span><strong id="evaluatedCount">0</strong></div>
+    </div>
+    <section class="section">
+      <div class="section-head"><div><h2>Projelerin</h2><div class="muted">Araştırmalarına buradan ulaş.</div></div><button class="btn small" onclick="openProjectModal()">＋ Proje ekle</button></div>
+      <div class="projects" id="dashboardProjects"></div>
+    </section>
+    <section class="section">
+      <div class="section-head"><div><h2>Son eklenen kaynaklar</h2><div class="muted">Çalışmalarına eklediğin son akademik kayıtlar.</div></div></div>
+      <div id="recentSources"></div>
+    </section>
+  </div>
+
+  <div id="projectsPage" class="hidden">
+    <section class="section">
+      <div class="section-head"><div><h2>Araştırma projeleri</h2><div class="muted">Her projenin kendine ait kaynak havuzu bulunur.</div></div><button class="btn primary" onclick="openProjectModal()">＋ Yeni proje</button></div>
+      <div class="projects" id="allProjects"></div>
+    </section>
+  </div>
+
+  <div id="sourcesPage" class="hidden">
+    <section class="section">
+      <div class="section-head"><div><h2>Kaynak havuzu</h2><div class="muted">Bütün projelerindeki akademik kaynaklar.</div></div><button class="btn primary" onclick="openSourceModal()">＋ Kaynak ekle</button></div>
+      <div class="toolbar"><input id="sourceSearch" placeholder="Kaynaklarda ara..." oninput="renderSources()"></div>
+      <div id="allSources"></div>
+    </section>
+  </div>
+
+  <div id="detailPage" class="hidden">
+    <button class="back" onclick="showPage('projects')">← Projelere dön</button>
+    <section class="section">
+      <div class="section-head"><div><div class="eyebrow">RESEARCH PROJECT</div><h2 id="detailTitle"></h2><div class="muted" id="detailDescription"></div></div><button class="btn primary" onclick="openSourceModal()">＋ Kaynak ekle</button></div>
+      <div class="toolbar"><input id="detailSearch" placeholder="Bu projenin kaynaklarında ara..." oninput="renderProjectSources()"></div>
+      <div id="projectSources"></div>
+      <div class="actions"><button class="btn small" onclick="deleteCurrentProject()">Projeyi sil</button></div>
+    </section>
+  </div>
+  <footer>STEZLAB · A thoughtful space for academic research.</footer>
+</main>
+</div>
+
+<div class="modal hidden" id="projectModal">
+ <div class="modal-box">
+  <div class="modal-head"><h2>Yeni araştırma projesi</h2><button class="close" onclick="closeModal('projectModal')">×</button></div>
+  <div class="field"><label>Proje adı</label><input id="projectName" placeholder="Araştırmanın başlığı"></div>
+  <div class="field"><label>Araştırma açıklaması</label><textarea id="projectDescription" placeholder="Araştırmanın amacı veya kısa not..."></textarea></div>
+  <div class="actions"><button class="btn" onclick="closeModal('projectModal')">Vazgeç</button><button class="btn primary" onclick="addProject()">Projeyi oluştur</button></div>
+ </div>
+</div>
+
+<div class="modal hidden" id="sourceModal">
+ <div class="modal-box">
+  <div class="modal-head"><h2>Akademik kaynak ekle</h2><button class="close" onclick="closeModal('sourceModal')">×</button></div>
+  <div class="field"><label>Kaynak başlığı</label><input id="sourceTitle" placeholder="Makale / kitap / tez başlığı"></div>
+  <div class="field"><label>Yazar</label><input id="sourceAuthor" placeholder="Yazar adı"></div>
+  <div class="field"><label>DOI veya bağlantı</label><input id="sourceLink" placeholder="https://..."></div>
+  <div class="field"><label>İlgili proje</label><select id="sourceProject"></select></div>
+  <div class="field"><label>Kavramlar</label><input id="sourceConcepts" placeholder="Örn. UGC, sürdürülebilir tüketim"></div>
+  <div class="field"><label>Kaynak niteliği</label><select id="sourceType"><option>Temel kaynak</option><option>Ölçek kaynağı</option><option>Önemli bulgu</option><option>Kuramsal kaynak</option><option>Yöntem kaynağı</option><option>Diğer</option></select></div>
+  <div class="field"><label>İnceleme durumu</label><select id="sourceStatus"><option>Okunacak</option><option>Okunuyor</option><option>Değerlendirildi</option><option>Kullanılacak</option><option>Elendi</option></select></div>
+  <div class="field"><label>Kişisel not</label><textarea id="sourceNotes" placeholder="Bu kaynak neden önemli?"></textarea></div>
+  <div class="actions"><button class="btn" onclick="closeModal('sourceModal')">Vazgeç</button><button class="btn primary" onclick="addSource()">Kaydet</button></div>
+ </div>
+</div>
+
+<script>
+const KEY='stezlab_v1';
+let data=JSON.parse(localStorage.getItem(KEY)||'{"projects":[],"sources":[]}');
+let currentProject=null;
+function save(){localStorage.setItem(KEY,JSON.stringify(data));renderAll()}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function projectSources(id){return data.sources.filter(s=>s.projectId===id)}
+function renderAll(){
+ document.getElementById('projectCount').textContent=data.projects.length;
+ document.getElementById('sourceCount').textContent=data.sources.length;
+ document.getElementById('evaluatedCount').textContent=data.sources.filter(s=>s.status==='Değerlendirildi'||s.status==='Kullanılacak').length;
+ const cards=data.projects.map(p=>`<div class="project" onclick="openProject('${p.id}')"><h3>${esc(p.name)}</h3><p>${esc(p.description||'Henüz açıklama eklenmedi.')}</p><div class="count">${projectSources(p.id).length} kaynak →</div></div>`).join('')||'<div class="empty">Henüz proje yok. İlk araştırma projenle başlayabilirsin.</div>';
+ document.getElementById('dashboardProjects').innerHTML=cards;
+ document.getElementById('allProjects').innerHTML=cards;
+ document.getElementById('recentSources').innerHTML=sourceCards([...data.sources].reverse().slice(0,4));
+ renderSources();
+ if(currentProject)renderProjectSources();
+}
+function sourceCards(items){
+ if(!items.length)return '<div class="empty">Henüz kaynak eklenmemiş.</div>';
+ return items.map(s=>`<div class="source"><div class="source-title">${esc(s.title)}</div><div class="muted">${esc(s.author||'Yazar belirtilmedi')} · ${esc(data.projects.find(p=>p.id===s.projectId)?.name||'Proje bulunamadı')}</div><div class="pills"><span class="pill">${esc(s.type)}</span><span class="pill">${esc(s.status)}</span>${s.concepts?`<span class="pill">${esc(s.concepts)}</span>`:''}</div>${s.link?`<p><a style="color:#ff995d;font-size:12px" href="${esc(s.link)}" target="_blank" rel="noopener">Kaynağı aç ↗</a></p>`:''}${s.notes?`<p class="muted">${esc(s.notes)}</p>`:''}</div>`).join('');
+}
+function renderSources(){
+ const q=(document.getElementById('sourceSearch')?.value||'').toLowerCase();
+ const items=data.sources.filter(s=>(s.title+' '+s.author+' '+s.concepts+' '+s.status).toLowerCase().includes(q)).reverse();
+ document.getElementById('allSources').innerHTML=sourceCards(items);
+}
+function renderProjectSources(){
+ const q=(document.getElementById('detailSearch')?.value||'').toLowerCase();
+ const items=projectSources(currentProject).filter(s=>(s.title+' '+s.author+' '+s.concepts+' '+s.status).toLowerCase().includes(q)).reverse();
+ document.getElementById('projectSources').innerHTML=sourceCards(items);
+}
+function showPage(page){
+ ['dashboard','projectsPage','sourcesPage','detailPage'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+ document.getElementById(page==='dashboard'?'dashboard':page==='projects'?'projectsPage':'sourcesPage').classList.remove('hidden');
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+ document.getElementById('pageTitle').textContent=page==='dashboard'?'Araştırma merkezine hoş geldin.':page==='projects'?'Araştırma projelerin':'Akademik kaynakların';
+ document.getElementById('pageSub').textContent=page==='dashboard'?'Fikirlerini, projelerini ve akademik kaynaklarını tek yerde yönet.':page==='projects'?'Her araştırma için ayrı bir çalışma alanı.':'Kaynaklarını projelerinle ilişkili şekilde düzenle.';
+ document.getElementById('topAdd').textContent=page==='sources'?'＋ Kaynak ekle':'＋ Yeni proje';
+}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+document.getElementById('topAdd').onclick=()=>document.getElementById('sourcesPage').classList.contains('hidden')?openProjectModal():openSourceModal();
+function openProjectModal(){document.getElementById('projectModal').classList.remove('hidden')}
+function closeModal(id){document.getElementById(id).classList.add('hidden')}
+function addProject(){
+ const name=document.getElementById('projectName').value.trim();
+ if(!name)return alert('Proje adını yazmalısın.');
+ data.projects.push({id:crypto.randomUUID(),name,description:document.getElementById('projectDescription').value.trim()});
+ document.getElementById('projectName').value='';document.getElementById('projectDescription').value='';
+ closeModal('projectModal');save();
+}
+function openProject(id){
+ currentProject=id;const p=data.projects.find(x=>x.id===id);if(!p)return;
+ ['dashboard','projectsPage','sourcesPage'].forEach(x=>document.getElementById(x).classList.add('hidden'));
+ document.getElementById('detailPage').classList.remove('hidden');
+ document.getElementById('detailTitle').textContent=p.name;
+ document.getElementById('detailDescription').textContent=p.description;
+ document.getElementById('detailSearch').value='';
+ renderProjectSources();
+ document.getElementById('pageTitle').textContent=p.name;
+ document.getElementById('pageSub').textContent='Bu araştırmaya ait kaynak havuzu.';
+ document.getElementById('topAdd').textContent='＋ Kaynak ekle';
+ document.getElementById('topAdd').onclick=openSourceModal;
+}
+function deleteCurrentProject(){
+ if(!confirm('Bu projeyi ve projeye bağlı kaynakları silmek istiyor musun?'))return;
+ data.projects=data.projects.filter(p=>p.id!==currentProject);
+ data.sources=data.sources.filter(s=>s.projectId!==currentProject);
+ currentProject=null;showPage('projects');document.getElementById('topAdd').onclick=openProjectModal;save();
+}
+function openSourceModal(){
+ const select=document.getElementById('sourceProject');
+ select.innerHTML=data.projects.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
+ if(currentProject)select.value=currentProject;
+ if(!data.projects.length){alert('Önce bir araştırma projesi oluşturmalısın.');return}
+ document.getElementById('sourceModal').classList.remove('hidden');
+}
+function addSource(){
+ const title=document.getElementById('sourceTitle').value.trim();
+ const projectId=document.getElementById('sourceProject').value;
+ if(!title||!projectId)return alert('Kaynak başlığı ve proje zorunludur.');
+ data.sources.push({id:crypto.randomUUID(),title,author:document.getElementById('sourceAuthor').value.trim(),link:document.getElementById('sourceLink').value.trim(),projectId,concepts:document.getElementById('sourceConcepts').value.trim(),type:document.getElementById('sourceType').value,status:document.getElementById('sourceStatus').value,notes:document.getElementById('sourceNotes').value.trim()});
+ ['sourceTitle','sourceAuthor','sourceLink','sourceConcepts','sourceNotes'].forEach(id=>document.getElementById(id).value='');
+ closeModal('sourceModal');save();
+}
+renderAll();
+</script>
+</body>
+</html>
