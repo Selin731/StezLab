@@ -418,8 +418,26 @@ document.getElementById('loginButton').onclick = async () => {
   authScreen.style.display = 'none';
 await loadStezLabName();
 };
-document.getElementById('logoutButton').onclick = async () => {
-  const confirmLogout = confirm('Oturumunu kapatmak istediğine emin misin?');
+document.getElementById('logoutButton').onclick = () => {
+  document.getElementById('logoutModal').classList.remove('hidden');
+};
+
+document.getElementById('cancelLogout').onclick = () => {
+  document.getElementById('logoutModal').classList.add('hidden');
+};
+
+document.getElementById('confirmLogout').onclick = async () => {
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    alert('Çıkış yapılamadı: ' + error.message);
+    return;
+  }
+
+  window.stezlabDisplayName = '';
+  document.getElementById('logoutModal').classList.add('hidden');
+  authScreen.style.display = 'flex';
+};
 
   if (!confirmLogout) return;
 
