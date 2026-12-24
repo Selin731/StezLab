@@ -423,6 +423,11 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
     authScreen.style.display = 'flex';
   }
 });
+  supabaseClient.auth.getSession().then(({ data: { session } }) => {
+  if (session) {
+    loadStezLabName();
+  }
+});
   </script>
 </body>
 </html>
