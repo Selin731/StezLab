@@ -311,5 +311,106 @@ renderAll();
  
 </script>
 
+// STEZLAB KULLANICI GİRİŞ VE KAYIT SİSTEMİ
+
+const authScreen = document.getElementById('authScreen');
+const loginPanel = document.getElementById('loginPanel');
+const registerPanel = document.getElementById('registerPanel');
+const authMessage = document.getElementById('authMessage');
+
+document.getElementById('showRegister').onclick = () => {
+  loginPanel.style.display = 'none';
+  registerPanel.style.display = 'block';
+  authMessage.textContent = '';
+};
+
+document.getElementById('showLogin').onclick = () => {
+  registerPanel.style.display = 'none';
+  loginPanel.style.display = 'block';
+  authMessage.textContent = '';
+};
+
+// KAYIT OL
+document.getElementById('registerButton').onclick = async () => {
+  const name = document.getElementById('registerName').value.trim();
+  const username = document.getElementById('registerUsername').value.trim().toLowerCase();
+  const email = document.getElementById('registerEmail').value.trim();
+  const password = document.getElementById('registerPassword').value;
+
+  if (!name || !username || !email || !password) {
+    authMessage.textContent = 'Lütfen bütün alanları doldur.';
+    return;
+  }
+
+  if (password.length < 6) {
+    authMessage.textContent = 'Şifren en az 6 karakter olmalı.';
+    return;
+  }
+
+  authMessage.textContent = 'Hesabın oluşturuluyor...';
+
+  const { data, error } = await supabaseClient.auth.signUp({
+    email,
+    password,
+    options: {
+      data: {
+        username: username,
+        display_name: name
+      }
+    }
+  });
+
+  if (error) {
+    authMessage.textContent = error.message;
+    return;
+  }
+
+  if (data.session) {
+    authMessage.textContent = 'Hesabın oluşturuldu!';
+    authScreen.style.display = 'none';
+  } else {
+    authMessage.textContent = 'Kayıt başarılı! E-posta adresine gelen doğrulama bağlantısını kontrol et.';
+  }
+};
+
+// E-POSTA İLE GİRİŞ
+document.getElementById('loginButton').onclick = async () => {
+  const identity = document.getElementById('loginIdentity').value.trim();
+  const password = document.getElementById('loginPassword').value;
+
+  if (!identity || !password) {
+    authMessage.textContent = 'E-posta ve şifreni gir.';
+    return;
+  }
+
+  if (!identity.includes('@')) {
+    authMessage.textContent = 'Şimdilik e-posta adresiyle giriş yapabilirsin. Kullanıcı adıyla giriş için güvenli bağlantıyı ayrıca kuracağız.';
+    return;
+  }
+
+  authMessage.textContent = 'Giriş yapılıyor...';
+
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email: identity,
+    password
+  });
+
+  if (error) {
+    authMessage.textContent = 'Giriş başarısız: ' + error.message;
+    return;
+  }
+
+  authScreen.style.display = 'none';
+};
+
+// OTURUM KONTROLÜ
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  if (session) {
+    authScreen.style.display = 'none';
+  } else {
+    authScreen.style.display = 'flex';
+  }
+});
+
 </body>
 </html>
