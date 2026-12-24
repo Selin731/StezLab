@@ -19,14 +19,14 @@ aside{width:235px;border-right:1px solid var(--line);padding:28px 18px;flex-shri
 .nav button{display:block;width:100%;border:0;background:transparent;color:#aaa;text-align:left;padding:12px;border-radius:8px;margin:3px 0}
 .nav button.active,.nav button:hover{background:#29221e;color:#ff995d}
 .main{flex:1;min-width:0;padding:34px 5%;max-width:1500px;margin:auto;width:100%}
-.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:38px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}
 .eyebrow{color:var(--orange);font-size:11px;letter-spacing:2px;text-transform:uppercase}
 h1{font-size:30px;letter-spacing:-1px;margin:8px 0}
 .sub{color:var(--muted);font-size:13px}
 .btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:11px 16px;border-radius:8px}
 .btn.primary{background:linear-gradient(110deg,#f56a2b,#ff9848);border:0;color:#17110d;font-weight:750}
 .btn.small{padding:7px 10px;font-size:12px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
 .stat,.section,.project,.source{background:var(--panel);border:1px solid var(--line);border-radius:12px}
 .stat{padding:20px}
 .stat span{color:var(--muted);font-size:12px}
@@ -49,10 +49,10 @@ h3{font-size:15px;margin:0 0 8px}
 .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--orange)}
 .field textarea{min-height:75px;resize:vertical}
 .modal{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
-.modal-box{width:min(520px,100%);max-height:90vh;overflow:auto;background:#1b1b1b;border:1px solid #444;border-radius:14px;padding:23px}
+.modal-box{width:min(560px,100%);max-height:90vh;overflow:auto;background:#1b1b1b;border:1px solid #444;border-radius:14px;padding:23px}
 .modal-head{display:flex;justify-content:space-between;align-items:center}
 .close{background:none;border:0;color:#aaa;font-size:23px}
-.actions{display:flex;gap:9px;justify-content:flex-end;margin-top:18px}
+.actions{display:flex;gap:9px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
 .source{padding:16px;margin:10px 0}
 .source-title{font-weight:700;margin-bottom:8px}
 .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -60,73 +60,66 @@ h3{font-size:15px;margin:0 0 8px}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
 .toolbar input{flex:1;min-width:160px;background:#111;border:1px solid var(--line);padding:10px;border-radius:8px;color:white}
 .back{color:var(--orange2);background:none;border:0;padding:0;margin-bottom:18px}
-footer{color:#68625c;font-size:11px;padding:25px 0}
-a{color:#ff995d}
-.scale-search{width:100%;background:#111;border:1px solid #414141;color:white;padding:17px;border-radius:10px;font-size:15px;outline:none}
-.scale-search:focus{border-color:var(--orange)}
-.scale-result{background:#191919;border:1px solid #303030;border-radius:11px;padding:18px;margin:12px 0;cursor:pointer;transition:.2s}
-.scale-result:hover{border-color:#a8542d;transform:translateY(-1px)}
-.scale-result h3{font-size:16px}
-.scale-meta{font-size:11px;color:var(--muted);line-height:1.8;margin-top:8px}
-.scale-score{font-size:10px;color:#ffb17c;background:#38251c;border-radius:20px;padding:5px 8px;display:inline-block;margin:3px 4px 3px 0}
-.scale-tabs{display:flex;gap:7px;overflow-x:auto;padding:4px 0 13px;margin:12px 0 18px;border-bottom:1px solid var(--line)}
-.scale-tabs button{white-space:nowrap;background:transparent;border:1px solid var(--line);color:#aaa;padding:9px 12px;border-radius:7px;font-size:12px}
-.scale-tabs button.active{background:#38251c;border-color:#89502f;color:#ffb17c}
-.scale-panel{background:#191919;border:1px solid #303030;border-radius:11px;padding:20px;margin-bottom:15px;line-height:1.7}
-.scale-panel p{font-size:13px;color:#c5bdb5;line-height:1.8}
-.scale-panel h3{margin:18px 0 8px}
-.scale-panel h3:first-child{margin-top:0}
+.welcome{padding:19px 21px;margin-bottom:22px;border:1px solid #493022;border-radius:12px;background:linear-gradient(110deg,#211914,#191919)}
+.welcome strong{font-size:19px}
+.welcome p{margin:7px 0 0;color:var(--muted);font-size:13px}
+.inline-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.tabs{display:flex;gap:7px;overflow-x:auto;margin:15px 0 20px;padding-bottom:5px}
+.tabs button{white-space:nowrap;background:#202020;border:1px solid #383838;color:#aaa;padding:9px 12px;border-radius:8px;font-size:12px}
+.tabs button.active{color:#ffad75;border-color:#a8542d;background:#302019}
+.detail-box{background:#151515;border:1px solid #303030;border-radius:10px;padding:15px;margin:10px 0}
 .scale-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.scale-metric{background:#111;border:1px solid #303030;border-radius:9px;padding:14px}
-.scale-metric span{display:block;color:var(--muted);font-size:11px}
-.scale-metric strong{display:block;margin-top:7px;font-size:17px}
-.scale-list{padding-left:19px;color:#c5bdb5;font-size:13px;line-height:2}
-.scale-note{background:#241d19;border-left:3px solid var(--orange);padding:12px 14px;border-radius:5px;color:#d9c4b4;font-size:12px;line-height:1.7;margin:12px 0}
-.scale-table{width:100%;border-collapse:collapse;font-size:12px;min-width:600px}
-.scale-table th,.scale-table td{padding:12px;border-bottom:1px solid #333;text-align:left;vertical-align:top}
-.scale-table th{color:#ffb17c}
-.table-wrap{overflow-x:auto}
-.scale-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.scale-actions select{background:#111;color:#eee;border:1px solid #383838;padding:9px;border-radius:7px}
-.scale-check{display:flex;align-items:center;gap:8px;font-size:12px;color:#ccc;margin:10px 0}
-.scale-check input{accent-color:#ff762e}
+.scale-card{background:#151515;border:1px solid #333;border-radius:10px;padding:16px}
+.scale-card h3{line-height:1.5}
+.scale-meta{color:var(--muted);font-size:11px;line-height:1.7;margin-top:8px}
+.score{color:#ffad75;font-size:11px;margin-top:10px}
+footer{color:#68625c;font-size:11px;padding:25px 0}
 @media(max-width:700px){
-.layout{display:block}aside{width:100%;padding:17px 18px;border-right:0;border-bottom:1px solid var(--line)}
-.logo{font-size:25px;margin:0}.tagline{margin:3px 0 13px}
-.nav-label{display:none}.nav{display:flex;gap:5px;overflow-x:auto}
+.layout{display:block}
+aside{width:100%;padding:17px 18px;border-right:0;border-bottom:1px solid var(--line)}
+.logo{font-size:25px;margin:0}
+.tagline{margin:3px 0 13px}
+.nav-label{display:none}
+.nav{display:flex;gap:5px;overflow-x:auto}
 .nav button{white-space:nowrap;width:auto;padding:9px 12px;font-size:12px}
-.main{padding:25px 17px}.top{align-items:flex-start;flex-direction:column;margin-bottom:25px}
-h1{font-size:26px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:23px}
-.stat span{font-size:10px}.projects{grid-template-columns:1fr}
-.scale-grid{grid-template-columns:1fr}.section{padding:16px}
+.main{padding:25px 17px}
+.top{align-items:flex-start;flex-direction:column;margin-bottom:25px}
+h1{font-size:26px}
+.stats{gap:8px}
+.stat{padding:13px}
+.stat strong{font-size:23px}
+.stat span{font-size:10px}
+.projects,.scale-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
 
-<div id="authScreen" style="position:fixed;inset:0;z-index:99;background:#101010;display:flex;align-items:center;justify-content:center;padding:22px;overflow-y:auto;">
-<div style="width:100%;max-width:420px;background:#191919;border:1px solid #303030;border-radius:16px;padding:26px;margin:auto;">
-<div style="font-size:32px;font-weight:850;letter-spacing:-1.5px;background:linear-gradient(100deg,#ff6427,#ffb14d);background-clip:text;color:transparent;">StezLab.</div>
-<p style="color:#99928b;font-size:11px;letter-spacing:2px;">RESEARCH WORKSPACE</p>
+<div id="authScreen" style="position:fixed;inset:0;z-index:99;background:#101010;display:flex;align-items:center;justify-content:center;padding:22px;overflow-y:auto">
+<div style="width:100%;max-width:420px;background:#191919;border:1px solid #303030;border-radius:16px;padding:26px;margin:auto">
+<div style="font-size:32px;font-weight:850;letter-spacing:-1.5px;background:linear-gradient(100deg,#ff6427,#ffb14d);background-clip:text;color:transparent">StezLab.</div>
+<p style="color:#99928b;font-size:11px;letter-spacing:2px">RESEARCH WORKSPACE</p>
+
 <div id="loginPanel">
-<h2 style="color:#f2eee9;margin-top:30px;">Araştırma alanına hoş geldin.</h2>
-<p style="color:#99928b;font-size:13px;">Çalışmalarına devam etmek için giriş yap.</p>
+<h2 style="margin-top:30px">Araştırma alanına hoş geldin.</h2>
+<p class="muted">Çalışmalarına devam etmek için giriş yap.</p>
 <div class="field"><label>E-posta veya kullanıcı adı</label><input id="loginIdentity" placeholder="E-posta veya kullanıcı adın"></div>
 <div class="field"><label>Şifre</label><input id="loginPassword" type="password" placeholder="Şifren"></div>
-<button class="btn primary" id="loginButton" style="width:100%;margin-top:12px;">Giriş yap</button>
-<p style="color:#99928b;font-size:12px;text-align:center;margin-top:20px;">Henüz hesabın yok mu? <button id="showRegister" style="background:none;border:0;color:#ff995d;">Hesap oluştur</button></p>
+<button class="btn primary" id="loginButton" style="width:100%;margin-top:12px">Giriş yap</button>
+<p class="muted" style="text-align:center;margin-top:20px">Henüz hesabın yok mu? <button id="showRegister" style="background:none;border:0;color:#ff995d">Hesap oluştur</button></p>
 </div>
-<div id="registerPanel" style="display:none;">
-<h2 style="color:#f2eee9;margin-top:30px;">Kendi çalışma alanını oluştur.</h2>
-<p style="color:#99928b;font-size:13px;">StezLab'e katıl ve araştırmalarını düzenle.</p>
+
+<div id="registerPanel" style="display:none">
+<h2 style="margin-top:30px">Kendi çalışma alanını oluştur.</h2>
+<p class="muted">StezLab'e katıl ve araştırmalarını düzenle.</p>
 <div class="field"><label>Adın</label><input id="registerName" placeholder="Adın ve soyadın"></div>
 <div class="field"><label>Kullanıcı adı</label><input id="registerUsername" placeholder="Kullanıcı adın"></div>
 <div class="field"><label>E-posta</label><input id="registerEmail" type="email" placeholder="E-posta adresin"></div>
 <div class="field"><label>Şifre</label><input id="registerPassword" type="password" placeholder="En az 6 karakter"></div>
-<button class="btn primary" id="registerButton" style="width:100%;margin-top:12px;">Hesap oluştur</button>
-<p style="color:#99928b;font-size:12px;text-align:center;margin-top:20px;">Zaten hesabın var mı? <button id="showLogin" style="background:none;border:0;color:#ff995d;">Giriş yap</button></p>
+<button class="btn primary" id="registerButton" style="width:100%;margin-top:12px">Hesap oluştur</button>
+<p class="muted" style="text-align:center;margin-top:20px">Zaten hesabın var mı? <button id="showLogin" style="background:none;border:0;color:#ff995d">Giriş yap</button></p>
 </div>
-<p id="authMessage" style="color:#ff995d;font-size:13px;margin-top:16px;"></p>
+<p id="authMessage" style="color:#ff995d;font-size:13px;margin-top:16px"></p>
 </div>
 </div>
 
@@ -141,18 +134,24 @@ h1{font-size:26px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:23px}
 <button data-page="sources">▧ Kaynaklar</button>
 <button data-page="scales">⌕ Ölçek keşfi</button>
 </nav>
-<button id="logoutButton" style="display:flex;align-items:center;gap:10px;width:100%;margin-top:35px;padding:12px;border:0;border-top:1px solid #303030;background:transparent;color:#99928b;text-align:left;">
-<span>↪</span> Oturumu kapat
-</button>
+<button id="logoutButton" style="display:flex;align-items:center;gap:10px;width:100%;margin-top:35px;padding:12px;border:0;border-top:1px solid #303030;background:transparent;color:#99928b;text-align:left">↪ Oturumu kapat</button>
 </aside>
 
 <main class="main">
 <div class="top">
-<div><div class="eyebrow">ACADEMIC RESEARCH SPACE</div><h1 id="pageTitle"></h1><div class="sub" id="pageSub">Fikirlerini, projelerini ve akademik kaynaklarını tek yerde yönet.</div></div>
+<div>
+<div class="eyebrow">ACADEMIC RESEARCH SPACE</div>
+<h1 id="pageTitle">Araştırma merkezine hoş geldin.</h1>
+<div class="sub" id="pageSub">Fikirlerini, projelerini ve akademik kaynaklarını tek yerde yönet.</div>
+</div>
 <button class="btn primary" id="topAdd">＋ Yeni proje</button>
 </div>
 
 <div id="dashboard">
+<div class="welcome">
+<strong id="welcomeTitle">Araştırma alanına hoş geldin.</strong>
+<p>Bugün akademik çalışmalarında nereden devam etmek istersin?</p>
+</div>
 <div class="stats">
 <div class="stat"><span>AKTİF PROJELER</span><strong id="projectCount">0</strong></div>
 <div class="stat"><span>TOPLAM KAYNAK</span><strong id="sourceCount">0</strong></div>
@@ -193,72 +192,42 @@ h1{font-size:26px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:23px}
 </section>
 </div>
 
-<!-- ÖLÇEK KEŞİF MERKEZİ -->
 <div id="scalesPage" class="hidden">
 <section class="section">
 <div class="eyebrow">SCALE DISCOVERY CENTER</div>
-<h2 style="font-size:23px;margin:8px 0">Ölçek Keşif Merkezi</h2>
-<p class="muted" style="line-height:1.8">Araştırma değişkenlerin için ölçekleri keşfet, akademik kanıtlarını incele ve araştırma modelinle ilişkilendir.</p>
-<div style="margin:22px 0 10px">
-<input class="scale-search" id="scaleSearch" placeholder="Ölçek adı, kavram veya değişken ara..." oninput="renderScaleResults()">
+<h2 style="margin-top:8px">Ölçek Keşif Merkezi</h2>
+<p class="muted" style="line-height:1.7">Araştırma değişkenlerine uygun ölçekleri keşfet, akademik kanıtlarını kaydet ve karşılaştır. Bu sürümde arama, kendi eklediğin ölçek kayıtları üzerinde çalışır; akademik veri tabanlarına otomatik bağlanmaz.</p>
+<div class="toolbar">
+<input id="scaleSearch" placeholder="Ölçek adı, kavram veya değişken ara..." oninput="renderScaleResults()">
+<button class="btn primary" onclick="openScaleModal()">＋ Ölçek ekle</button>
 </div>
-<div class="muted">Arama; ölçek adı, kavramlar, boyutlar, makale başlığı ve eklediğin açıklamalarda yapılır.</div>
-<div class="scale-actions">
-<button class="btn primary" onclick="openScaleModal()">＋ Ölçek kaydet</button>
-<button class="btn" onclick="openComparison()">⇄ Ölçekleri karşılaştır</button>
+<div class="inline-actions">
+<button class="btn small" onclick="openComparison()">Seçilenleri karşılaştır</button>
+<span class="muted" id="scaleCountLabel"></span>
 </div>
+<div id="scaleResults" class="scale-grid" style="margin-top:16px"></div>
 </section>
-
 <section class="section">
-<div class="section-head"><div><h2>Keşif sonuçları</h2><div class="muted" id="scaleResultCount">Kayıtlı ölçeklerin</div></div></div>
-<div class="scale-note">Sıralama; Türkçe uygunluğu, kavramsal eşleşme ve eklediğin akademik kanıt bilgilerini birlikte dikkate alan ön değerlendirmedir. Bu prototip henüz akademik veri tabanlarında otomatik tarama yapmaz.</div>
-<div id="scaleResults"></div>
-</section>
-
-<section class="section">
-<div class="section-head"><div><h2>Çalışma alanların</h2><div class="muted">Ölçeklerini konu kümelerine göre düzenle.</div></div></div>
-<div class="projects" id="scaleFolders"></div>
+<div class="section-head"><div><h2>Kavram klasörleri</h2><div class="muted">Kayıtlarında kullandığın konu başlıklarına göre.</div></div></div>
+<div id="scaleFolders" class="pills"></div>
 </section>
 </div>
 
 <div id="scaleDetailPage" class="hidden">
 <button class="back" onclick="showPage('scales')">← Ölçek aramaya dön</button>
-<div class="section">
+<section class="section">
 <div class="eyebrow">SCALE PROFILE</div>
-<h1 id="scaleDetailTitle"></h1>
-<div class="muted" id="scaleDetailMeta"></div>
-<div class="pills" id="scaleDetailPills"></div>
-<div class="scale-actions">
-<button class="btn small" id="scaleFavoriteButton" onclick="toggleScaleFavorite()">☆ Favorilere ekle</button>
-<button class="btn small" onclick="editCurrentScale()">Düzenle</button>
-<button class="btn small" onclick="deleteCurrentScale()">Sil</button>
-</div>
-<div class="scale-tabs" id="scaleTabs">
-<button class="active" data-tab="overview">Genel bakış</button>
-<button data-tab="items">Ölçek maddeleri</button>
-<button data-tab="article">Makale analizi</button>
-<button data-tab="evidence">Psikometrik kanıt</button>
-<button data-tab="sources">Kaynaklar</button>
-<button data-tab="model">Araştırma modeli</button>
-<button data-tab="notes">Kişisel notlar</button>
-<button data-tab="map">Kullanım haritası</button>
-</div>
+<h2 id="scaleDetailTitle" style="margin-top:8px"></h2>
+<div class="tabs" id="scaleTabs"></div>
 <div id="scaleTabContent"></div>
-</div>
+</section>
 </div>
 
-<div id="scaleComparisonPage" class="hidden">
-<button class="back" onclick="showPage('scales')">← Ölçek merkezine dön</button>
+<div id="scaleComparePage" class="hidden">
+<button class="back" onclick="showPage('scales')">← Ölçek aramaya dön</button>
 <section class="section">
-<div class="eyebrow">SCALE COMPARISON</div>
-<h2 style="font-size:22px;margin:8px 0">Ölçek karşılaştırma</h2>
-<p class="muted">Karşılaştırmak istediğin ölçekleri seç. Kayıtlı bilgiler yan yana gösterilir.</p>
-<div id="comparisonChoices"></div>
-<div class="actions"><button class="btn primary" onclick="renderComparisonTable()">Karşılaştırmayı oluştur</button></div>
-</section>
-<section class="section hidden" id="comparisonOutput">
-<div class="section-head"><h2>Karşılaştırma tablosu</h2></div>
-<div class="table-wrap" id="comparisonTable"></div>
+<h2>Ölçek karşılaştırma</h2>
+<div id="comparisonContent"></div>
 </section>
 </div>
 
@@ -277,7 +246,7 @@ h1{font-size:26px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:23px}
 
 <div class="modal hidden" id="sourceModal">
 <div class="modal-box">
-<div class="modal-head"><h2>Akademik kaynak ekle</h2><button class="close" onclick="closeModal('sourceModal')">×</button></div>
+<div class="modal-head"><h2 id="sourceModalTitle">Akademik kaynak ekle</h2><button class="close" onclick="closeModal('sourceModal')">×</button></div>
 <div class="field"><label>Kaynak başlığı</label><input id="sourceTitle" placeholder="Makale / kitap / tez başlığı"></div>
 <div class="field"><label>Yazar</label><input id="sourceAuthor" placeholder="Yazar adı"></div>
 <div class="field"><label>DOI veya bağlantı</label><input id="sourceLink" placeholder="https://..."></div>
@@ -286,51 +255,55 @@ h1{font-size:26px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:23px}
 <div class="field"><label>Kaynak niteliği</label><select id="sourceType"><option>Temel kaynak</option><option>Ölçek kaynağı</option><option>Önemli bulgu</option><option>Kuramsal kaynak</option><option>Yöntem kaynağı</option><option>Diğer</option></select></div>
 <div class="field"><label>İnceleme durumu</label><select id="sourceStatus"><option>Okunacak</option><option>Okunuyor</option><option>Değerlendirildi</option><option>Kullanılacak</option><option>Elendi</option></select></div>
 <div class="field"><label>Kişisel not</label><textarea id="sourceNotes" placeholder="Bu kaynak neden önemli?"></textarea></div>
-<div class="actions"><button class="btn" onclick="closeModal('sourceModal')">Vazgeç</button><button class="btn primary" onclick="addSource()">Kaydet</button></div>
+<div class="actions"><button class="btn" onclick="closeModal('sourceModal')">Vazgeç</button><button class="btn primary" onclick="saveSource()">Kaydet</button></div>
 </div>
 </div>
 
-<!-- ÖLÇEK EKLEME / DÜZENLEME -->
 <div class="modal hidden" id="scaleModal">
 <div class="modal-box">
 <div class="modal-head"><h2 id="scaleModalTitle">Yeni ölçek kaydı</h2><button class="close" onclick="closeModal('scaleModal')">×</button></div>
-<input type="hidden" id="scaleEditId">
-<div class="field"><label>Ölçek adı *</label><input id="scName" placeholder="Örn. Tüketici katılımı ölçeği"></div>
-<div class="field"><label>Ölçtüğü kavram / değişken *</label><input id="scConcept" placeholder="Örn. Tüketici katılımı, dürtüsel satın alma"></div>
-<div class="field"><label>Geliştiren yazar(lar)</label><input id="scAuthor" placeholder="Yazar ve yıl"></div>
-<div class="field"><label>Türkçe uygunluğu</label><select id="scLanguage"><option value="Türkçe geliştirilmiş">Türkçe geliştirilmiş</option><option value="Türkçeye uyarlanmış">Türkçeye uyarlanmış</option><option value="Türkçe uyarlaması doğrulanmamış">Türkçe uyarlaması doğrulanmamış</option><option value="Yabancı dilde">Yabancı dilde</option></select></div>
+<div class="field"><label>Ölçek adı</label><input id="scName" placeholder="Örn. Consumer Engagement Scale"></div>
+<div class="field"><label>Ölçtüğü kavram / değişken</label><input id="scConcept" placeholder="Örn. Tüketici katılımı, UGC güvenilirliği"></div>
+<div class="field"><label>Geliştiren / uyarlayan</label><input id="scAuthor" placeholder="Yazar ve yıl"></div>
+<div class="field"><label>Türkçe uygunluğu</label><select id="scLanguage"><option>Türkçe geliştirilmiş</option><option>Türkçeye uyarlanmış</option><option>Yalnızca yabancı dilde</option><option>Henüz doğrulanmadı</option></select></div>
 <div class="field"><label>Madde sayısı</label><input id="scItemsCount" type="number" min="0" placeholder="Örn. 18"></div>
-<div class="field"><label>Boyutlar</label><textarea id="scDimensions" placeholder="Boyutları virgülle ayırarak yaz."></textarea></div>
-<div class="field"><label>Ölçek açıklaması</label><textarea id="scDescription" placeholder="Ne ölçer? Hangi araştırmalarda kullanılmış?"></textarea></div>
-<div class="field"><label>Makale başlığı</label><input id="scArticleTitle" placeholder="Ölçeğin kullanıldığı veya geliştirildiği makale"></div>
-<div class="field"><label>Makale özeti / içerik notu</label><textarea id="scArticleText" placeholder="Araştırmanın amacı, yöntemi, örneklemi ve bulguları..."></textarea></div>
-<div class="field"><label>Cronbach alfa / güvenirlik</label><input id="scReliability" placeholder="Örn. α = .89"></div>
-<div class="field"><label>Geçerlik / faktör yapısı</label><textarea id="scValidity" placeholder="Örn. DFA sonuçları, uyum indeksleri..."></textarea></div>
-<div class="field"><label>Kaynak / DOI / bağlantı</label><input id="scSource" placeholder="https://... veya DOI"></div>
-<div class="field"><label>Klasör / konu kümesi</label><select id="scFolder"><option>Diğer</option><option>Sürdürülebilir Tüketim</option><option>Tüketici Psikolojisi</option><option>Dijital Pazarlama & UGC</option><option>Marka ve İletişim</option><option>Reklam ve İkna</option><option>Estetik ve Tüketim</option></select></div>
-<div class="field"><label>İnceleme durumu</label><select id="scStatus"><option>İncelenecek</option><option>İnceleniyor</option><option>Uygun olabilir</option><option>Kullanılacak</option><option>Uygun değil</option></select></div>
-<div class="field"><label>Ölçek maddeleri (kaynağında açıkça yer alıyorsa)</label><textarea id="scItems" placeholder="Maddeleri yalnızca kaynağında yayımlanmışsa buraya aktar."></textarea></div>
-<div class="field"><label>Kişisel not</label><textarea id="scNotes" placeholder="Bu ölçeğe ilişkin kendi değerlendirmen..."></textarea></div>
-<div class="actions"><button class="btn" onclick="closeModal('scaleModal')">Vazgeç</button><button class="btn primary" onclick="saveScale()">Kaydet</button></div>
+<div class="field"><label>Boyutlar</label><input id="scDimensions" placeholder="Virgülle ayır"></div>
+<div class="field"><label>Güvenirlik / geçerlik kanıtı</label><textarea id="scEvidence" placeholder="Cronbach alfa, CFA, AVE vb. ve kaynak bilgisi"></textarea></div>
+<div class="field"><label>Makale / kaynak bağlantısı</label><input id="scSource" placeholder="DOI veya URL"></div>
+<div class="field"><label>Klasör / konu grubu</label><input id="scFolder" placeholder="Örn. Dijital Pazarlama & UGC"></div>
+<div class="field"><label>İnceleme durumu</label><select id="scStatus"><option>İncelenecek</option><option>İnceleniyor</option><option>Uygun</option><option>Kullanılacak</option><option>Uygun değil</option></select></div>
+<div class="field"><label>Ölçek hakkında açıklama</label><textarea id="scDescription" placeholder="Ölçeğin neyi ölçtüğü ve kullanım bağlamı"></textarea></div>
+<div class="field"><label>Makale analizi / bulgular</label><textarea id="scArticle" placeholder="Araştırmanın amacı, yöntem, örneklem, bulgular ve sınırlılıklar"></textarea></div>
+<div class="field"><label>Madde metinleri (yalnızca kaynağında mevcutsa)</label><textarea id="scItemText" placeholder="Kaynakta açıkça yer alan madde bilgileri. Kaynakta yoksa boş bırak."></textarea></div>
+<div class="field"><label>Kişisel not</label><textarea id="scNotes" placeholder="Bu ölçeğe dair kendi değerlendirmen"></textarea></div>
+<div class="actions"><button class="btn" onclick="closeModal('scaleModal')">Vazgeç</button><button class="btn primary" onclick="saveScale()">Ölçeği kaydet</button></div>
 </div>
 </div>
 
-<div class="modal hidden" id="logoutModal" style="z-index:110;">
-<div class="modal-box" style="max-width:380px;text-align:center;">
-<div style="width:54px;height:54px;border-radius:50%;background:#38251c;color:#ff995d;display:flex;align-items:center;justify-content:center;font-size:24px;margin:5px auto 20px;">↪</div>
-<h2 style="margin-bottom:12px;">Oturumunu kapatmak istiyor musun?</h2>
-<p class="muted" style="line-height:1.7;margin-bottom:24px;">Çalışmaların güvende kalacak. İstediğin zaman tekrar giriş yapabilirsin.</p>
-<div class="actions" style="justify-content:center;"><button class="btn" id="cancelLogout">Vazgeç</button><button class="btn primary" id="confirmLogout">Çıkış yap</button></div>
+<div class="modal hidden" id="logoutModal" style="z-index:110">
+<div class="modal-box" style="max-width:380px;text-align:center">
+<div style="width:54px;height:54px;border-radius:50%;background:#38251c;color:#ff995d;display:flex;align-items:center;justify-content:center;font-size:24px;margin:5px auto 20px">↪</div>
+<h2 style="margin-bottom:12px">Oturumunu kapatmak istiyor musun?</h2>
+<p class="muted" style="line-height:1.7;margin-bottom:24px">Çalışmaların güvende kalacak. İstediğin zaman tekrar giriş yapabilirsin.</p>
+<div class="actions" style="justify-content:center"><button class="btn" id="cancelLogout">Vazgeç</button><button class="btn primary" id="confirmLogout">Çıkış yap</button></div>
 </div>
 </div>
 
 <script>
 const KEY='stezlab_v1';
 let data=JSON.parse(localStorage.getItem(KEY)||'{"projects":[],"sources":[]}');
-let currentProject=null;
+let currentProject=null,editingSourceId=null;
+
+const SCALE_KEY='stezlab_scales_v1';
+let scales=JSON.parse(localStorage.getItem(SCALE_KEY)||'[]');
+let editingScaleId=null,activeScaleId=null;
+let selectedScales=new Set();
+
 function save(){localStorage.setItem(KEY,JSON.stringify(data));renderAll()}
+function saveScales(){localStorage.setItem(SCALE_KEY,JSON.stringify(scales));renderScaleResults();renderScaleFolders()}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function projectSources(id){return data.sources.filter(s=>s.projectId===id)}
+
 function renderAll(){
 document.getElementById('projectCount').textContent=data.projects.length;
 document.getElementById('sourceCount').textContent=data.sources.length;
@@ -342,250 +315,297 @@ document.getElementById('recentSources').innerHTML=sourceCards([...data.sources]
 renderSources();
 if(currentProject)renderProjectSources();
 }
+
 function sourceCards(items){
 if(!items.length)return '<div class="empty">Henüz kaynak eklenmemiş.</div>';
-return items.map(s=>`<div class="source"><div class="source-title">${esc(s.title)}</div><div class="muted">${esc(s.author||'Yazar belirtilmedi')} · ${esc(data.projects.find(p=>p.id===s.projectId)?.name||'Proje bulunamadı')}</div><div class="pills"><span class="pill">${esc(s.type)}</span><span class="pill">${esc(s.status)}</span>${s.concepts?`<span class="pill">${esc(s.concepts)}</span>`:''}</div>${s.link?`<p><a style="color:#ff995d;font-size:12px" href="${esc(s.link)}" target="_blank" rel="noopener">Kaynağı aç ↗</a></p>`:''}${s.notes?`<p class="muted">${esc(s.notes)}</p>`:''}</div>`).join('');
+return items.map(s=>`<div class="source">
+<div class="source-title">${esc(s.title)}</div>
+<div class="muted">${esc(s.author||'Yazar belirtilmedi')} · ${esc(data.projects.find(p=>p.id===s.projectId)?.name||'Proje bulunamadı')}</div>
+<div class="pills"><span class="pill">${esc(s.type)}</span><span class="pill">${esc(s.status)}</span>${s.concepts?`<span class="pill">${esc(s.concepts)}</span>`:''}</div>
+${s.link?`<p><a style="color:#ff995d;font-size:12px" href="${esc(s.link)}" target="_blank" rel="noopener">Kaynağı aç ↗</a></p>`:''}
+${s.notes?`<p class="muted">${esc(s.notes)}</p>`:''}
+<div class="inline-actions"><button class="btn small" onclick="editSource('${s.id}')">Düzenle</button><button class="btn small" onclick="deleteSource('${s.id}')">Sil</button></div>
+</div>`).join('');
 }
+
 function renderSources(){
 const q=(document.getElementById('sourceSearch')?.value||'').toLowerCase();
 const items=data.sources.filter(s=>(s.title+' '+s.author+' '+s.concepts+' '+s.status).toLowerCase().includes(q)).reverse();
 document.getElementById('allSources').innerHTML=sourceCards(items);
 }
+
 function renderProjectSources(){
 const q=(document.getElementById('detailSearch')?.value||'').toLowerCase();
 const items=projectSources(currentProject).filter(s=>(s.title+' '+s.author+' '+s.concepts+' '+s.status).toLowerCase().includes(q)).reverse();
 document.getElementById('projectSources').innerHTML=sourceCards(items);
 }
+
 function showPage(page){
-['dashboard','projectsPage','sourcesPage','detailPage','scalesPage','scaleDetailPage','scaleComparisonPage'].forEach(id=>document.getElementById(id).classList.add('hidden'));
-const pageMap={dashboard:'dashboard',projects:'projectsPage',sources:'sourcesPage',scales:'scalesPage'};
-document.getElementById(pageMap[page]||'dashboard').classList.remove('hidden');
+['dashboard','projectsPage','sourcesPage','detailPage','scalesPage','scaleDetailPage','scaleComparePage'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+const map={dashboard:'dashboard',projects:'projectsPage',sources:'sourcesPage',scales:'scalesPage'};
+document.getElementById(map[page]||'dashboard').classList.remove('hidden');
 document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
-document.getElementById('pageTitle').textContent=page==='dashboard'?(window.stezlabDisplayName?`Merhaba, ${window.stezlabDisplayName}.`:'Araştırma merkezine hoş geldin.'):page==='projects'?'Araştırma projelerin':page==='sources'?'Akademik kaynakların':'Ölçek Keşif Merkezi';
-document.getElementById('pageSub').textContent=page==='dashboard'?'Fikirlerini, projelerini ve akademik kaynaklarını tek yerde yönet.':page==='projects'?'Her araştırma için ayrı bir çalışma alanı.':page==='sources'?'Kaynaklarını projelerinle ilişkili şekilde düzenle.':'Araştırma değişkenlerine uygun ölçekleri keşfet ve değerlendir.';
-const top=document.getElementById('topAdd');
-top.classList.toggle('hidden',page==='scales');
-top.textContent=page==='sources'?'＋ Kaynak ekle':'＋ Yeni proje';
-top.onclick=page==='sources'?openSourceModal:openProjectModal;
-if(page==='scales')renderScaleResults();
+const titles={dashboard:'Araştırma merkezine hoş geldin.',projects:'Araştırma projelerin',sources:'Akademik kaynakların',scales:'Ölçek Keşif Merkezi'};
+document.getElementById('pageTitle').textContent=page==='dashboard'?(window.stezlabDisplayName?`Merhaba, ${window.stezlabDisplayName}.`:titles.dashboard):titles[page];
+document.getElementById('pageSub').textContent=page==='dashboard'?'Fikirlerini, projelerini ve akademik kaynaklarını tek yerde yönet.':page==='projects'?'Her araştırma için ayrı bir çalışma alanı.':page==='sources'?'Kaynaklarını projelerinle ilişkili şekilde düzenle.':'Araştırma değişkenlerine uygun ölçekleri bul ve değerlendir.';
+document.getElementById('topAdd').textContent=page==='sources'?'＋ Kaynak ekle':page==='scales'?'＋ Ölçek ekle':'＋ Yeni proje';
+document.getElementById('topAdd').onclick=page==='sources'?openSourceModal:page==='scales'?openScaleModal:openProjectModal;
 }
+
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 document.getElementById('topAdd').onclick=()=>openProjectModal();
+
 function openProjectModal(){document.getElementById('projectModal').classList.remove('hidden')}
 function closeModal(id){document.getElementById(id).classList.add('hidden')}
+
 function addProject(){
 const name=document.getElementById('projectName').value.trim();
 if(!name)return alert('Proje adını yazmalısın.');
 data.projects.push({id:crypto.randomUUID(),name,description:document.getElementById('projectDescription').value.trim()});
-document.getElementById('projectName').value='';document.getElementById('projectDescription').value='';
-closeModal('projectModal');save();
+document.getElementById('projectName').value='';
+document.getElementById('projectDescription').value='';
+closeModal('projectModal');
+save();
 }
+
 function openProject(id){
-currentProject=id;const p=data.projects.find(x=>x.id===id);if(!p)return;
-['dashboard','projectsPage','sourcesPage','scalesPage','scaleDetailPage','scaleComparisonPage'].forEach(x=>document.getElementById(x).classList.add('hidden'));
+currentProject=id;
+const p=data.projects.find(x=>x.id===id);
+if(!p)return;
+['dashboard','projectsPage','sourcesPage','scalesPage'].forEach(x=>document.getElementById(x).classList.add('hidden'));
 document.getElementById('detailPage').classList.remove('hidden');
+document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page==='projects'));
 document.getElementById('detailTitle').textContent=p.name;
 document.getElementById('detailDescription').textContent=p.description;
 document.getElementById('detailSearch').value='';
 renderProjectSources();
 document.getElementById('pageTitle').textContent=p.name;
 document.getElementById('pageSub').textContent='Bu araştırmaya ait kaynak havuzu.';
-document.getElementById('topAdd').classList.remove('hidden');
 document.getElementById('topAdd').textContent='＋ Kaynak ekle';
 document.getElementById('topAdd').onclick=openSourceModal;
-document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
-document.querySelector('[data-page="projects"]').classList.add('active');
 }
+
 function deleteCurrentProject(){
 if(!confirm('Bu projeyi ve projeye bağlı kaynakları silmek istiyor musun?'))return;
 data.projects=data.projects.filter(p=>p.id!==currentProject);
 data.sources=data.sources.filter(s=>s.projectId!==currentProject);
-currentProject=null;showPage('projects');save();
+currentProject=null;
+showPage('projects');
+save();
 }
+
 function openSourceModal(){
+if(!data.projects.length){alert('Önce bir araştırma projesi oluşturmalısın.');return}
 const select=document.getElementById('sourceProject');
 select.innerHTML=data.projects.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
 if(currentProject)select.value=currentProject;
-if(!data.projects.length){alert('Önce bir araştırma projesi oluşturmalısın.');return}
+editingSourceId=null;
+document.getElementById('sourceModalTitle').textContent='Akademik kaynak ekle';
+['sourceTitle','sourceAuthor','sourceLink','sourceConcepts','sourceNotes'].forEach(id=>document.getElementById(id).value='');
+document.getElementById('sourceType').selectedIndex=0;
+document.getElementById('sourceStatus').selectedIndex=0;
 document.getElementById('sourceModal').classList.remove('hidden');
 }
-function addSource(){
+
+function editSource(id){
+const s=data.sources.find(x=>x.id===id);
+if(!s)return;
+editingSourceId=id;
+const select=document.getElementById('sourceProject');
+select.innerHTML=data.projects.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
+document.getElementById('sourceTitle').value=s.title||'';
+document.getElementById('sourceAuthor').value=s.author||'';
+document.getElementById('sourceLink').value=s.link||'';
+select.value=s.projectId||'';
+document.getElementById('sourceConcepts').value=s.concepts||'';
+document.getElementById('sourceType').value=s.type||'Diğer';
+document.getElementById('sourceStatus').value=s.status||'Okunacak';
+document.getElementById('sourceNotes').value=s.notes||'';
+document.getElementById('sourceModalTitle').textContent='Kaynağı düzenle';
+document.getElementById('sourceModal').classList.remove('hidden');
+}
+
+function saveSource(){
 const title=document.getElementById('sourceTitle').value.trim();
 const projectId=document.getElementById('sourceProject').value;
 if(!title||!projectId)return alert('Kaynak başlığı ve proje zorunludur.');
-data.sources.push({id:crypto.randomUUID(),title,author:document.getElementById('sourceAuthor').value.trim(),link:document.getElementById('sourceLink').value.trim(),projectId,concepts:document.getElementById('sourceConcepts').value.trim(),type:document.getElementById('sourceType').value,status:document.getElementById('sourceStatus').value,notes:document.getElementById('sourceNotes').value.trim()});
-['sourceTitle','sourceAuthor','sourceLink','sourceConcepts','sourceNotes'].forEach(id=>document.getElementById(id).value='');
-closeModal('sourceModal');save();
+const record={
+title,
+author:document.getElementById('sourceAuthor').value.trim(),
+link:document.getElementById('sourceLink').value.trim(),
+projectId,
+concepts:document.getElementById('sourceConcepts').value.trim(),
+type:document.getElementById('sourceType').value,
+status:document.getElementById('sourceStatus').value,
+notes:document.getElementById('sourceNotes').value.trim()
+};
+if(editingSourceId){
+const i=data.sources.findIndex(s=>s.id===editingSourceId);
+if(i>=0)data.sources[i]={...data.sources[i],...record};
+}else data.sources.push({id:crypto.randomUUID(),...record});
+editingSourceId=null;
+closeModal('sourceModal');
+save();
 }
-renderAll();
+
+function deleteSource(id){
+if(!confirm('Bu kaynağı silmek istiyor musun?'))return;
+data.sources=data.sources.filter(s=>s.id!==id);
+save();
+}
 
 /* ÖLÇEK KEŞİF MERKEZİ */
-const SCALE_KEY='stezlab_scales_v1';
-let scales=[];
-try{scales=JSON.parse(localStorage.getItem(SCALE_KEY)||'[]');if(!Array.isArray(scales))scales=[]}catch(e){scales=[]}
-let currentScaleId=null;
-let currentScaleTab='overview';
-function saveScales(){localStorage.setItem(SCALE_KEY,JSON.stringify(scales));renderScaleResults();renderScaleFolders()}
-function norm(s=''){return String(s).toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
-function scaleText(s){return [s.name,s.concept,s.author,s.language,s.dimensions,s.description,s.articleTitle,s.articleText,s.folder,s.status,s.reliability,s.validity].join(' ')}
-function scaleRank(s,q){
-const hay=norm(scaleText(s)),term=norm(q);
+function renderScaleResults(){
+const q=(document.getElementById('scaleSearch')?.value||'').toLowerCase().trim();
+const items=scales.map(s=>{
+let hay=[s.name,s.concept,s.author,s.dimensions,s.folder,s.description,s.article].join(' ').toLowerCase();
 let score=0;
-if(term){
-if(norm(s.name).includes(term))score+=8;
-if(norm(s.concept).includes(term))score+=6;
-if(norm(s.dimensions).includes(term))score+=3;
-if(norm(s.articleTitle+' '+s.articleText).includes(term))score+=2;
+if(q){
+if(s.name.toLowerCase().includes(q))score+=5;
+if(s.concept.toLowerCase().includes(q))score+=4;
+if(hay.includes(q))score+=1;
 }
 if(s.language==='Türkçe geliştirilmiş')score+=3;
-if(s.language==='Türkçeye uyarlanmış')score+=2;
-if(s.reliability)score+=1;
-if(s.validity)score+=1;
-if(s.source)score+=1;
-return score;
-}
-function renderScaleResults(){
-const q=document.getElementById('scaleSearch')?.value||'';
-const results=scales.filter(s=>!q||norm(scaleText(s)).includes(norm(q))).sort((a,b)=>scaleRank(b,q)-scaleRank(a,q));
-document.getElementById('scaleResultCount').textContent=results.length+' ölçek kaydı';
-document.getElementById('scaleResults').innerHTML=results.length?results.map(s=>`
-<div class="scale-result" onclick="openScale('${s.id}')">
-<div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
-<h3>${esc(s.name)}</h3><span class="muted">${s.favorite?'★':''}</span>
+else if(s.language==='Türkçeye uyarlanmış')score+=2;
+if(s.evidence)score+=2;
+return {...s,score,match:!q||hay.includes(q)};
+}).filter(s=>s.match).sort((a,b)=>b.score-a.score);
+
+document.getElementById('scaleCountLabel').textContent=`${items.length} kayıt`;
+document.getElementById('scaleResults').innerHTML=items.length?items.map(s=>`
+<div class="scale-card">
+<h3>${esc(s.name)}</h3>
+<div class="muted">${esc(s.concept||'Kavram belirtilmedi')}</div>
+<div class="scale-meta">${esc(s.author||'Geliştirici belirtilmedi')}<br>${esc(s.language||'Dil durumu belirtilmedi')} · ${s.itemsCount?esc(s.itemsCount)+' madde':'Madde sayısı belirtilmedi'}<br>${esc(s.status||'İncelenecek')}</div>
+<div class="score">Arama eşleşme puanı: ${s.score} · Türkçe uygunluğu ve kanıt alanları dikkate alınır</div>
+<div class="inline-actions">
+<button class="btn small" onclick="openScale('${s.id}')">Detayları aç</button>
+<button class="btn small" onclick="toggleScaleSelection('${s.id}')">${selectedScales.has(s.id)?'✓ Seçildi':'Karşılaştır'}</button>
+<button class="btn small" onclick="editScale('${s.id}')">Düzenle</button>
 </div>
-<div class="muted">${esc(s.concept||'Kavram belirtilmemiş')} · ${esc(s.author||'Yazar belirtilmemiş')}</div>
-<div class="scale-meta">${esc(s.language||'Dil bilgisi yok')} · ${s.itemCount?esc(s.itemCount)+' madde':'Madde sayısı belirtilmemiş'} · ${esc(s.folder||'Diğer')}</div>
-<div class="pills"><span class="scale-score">${esc(s.status||'İncelenecek')}</span>${s.reliability?`<span class="scale-score">Güvenirlik bilgisi var</span>`:''}${s.validity?`<span class="scale-score">Geçerlik bilgisi var</span>`:''}${s.source?`<span class="scale-score">Kaynak eklendi</span>`:''}</div>
-</div>`).join(''):'<div class="empty">Bu aramayla eşleşen bir ölçek kaydı yok. Yeni bir ölçek ekleyerek kendi keşif havuzunu oluşturabilirsin.</div>';
+</div>`).join(''):'<div class="empty">Henüz ölçek kaydı yok veya aramana uygun kayıt bulunamadı. İlk ölçeğini ekleyebilirsin.</div>';
 }
+
 function renderScaleFolders(){
-const folders=['Sürdürülebilir Tüketim','Tüketici Psikolojisi','Dijital Pazarlama & UGC','Marka ve İletişim','Reklam ve İkna','Estetik ve Tüketim','Diğer'];
-document.getElementById('scaleFolders').innerHTML=folders.map(f=>{
-const n=scales.filter(s=>s.folder===f).length;
-return `<div class="project" onclick="filterScaleFolder('${f}')"><h3>${esc(f)}</h3><div class="count">${n} ölçek kaydı →</div></div>`;
-}).join('');
+const folders=[...new Set(scales.map(s=>s.folder).filter(Boolean))];
+document.getElementById('scaleFolders').innerHTML=folders.length?folders.map(f=>`<span class="pill">${esc(f)} · ${scales.filter(s=>s.folder===f).length}</span>`).join(''):'<span class="muted">Henüz klasör oluşturulmadı. Ölçek eklerken klasör adı belirtebilirsin.</span>';
 }
-function filterScaleFolder(folder){
-showPage('scales');
-document.getElementById('scaleSearch').value='';
-const items=scales.filter(s=>s.folder===folder);
-document.getElementById('scaleResultCount').textContent=folder+' · '+items.length+' kayıt';
-document.getElementById('scaleResults').innerHTML=items.length?items.map(s=>`<div class="scale-result" onclick="openScale('${s.id}')"><h3>${esc(s.name)}</h3><div class="muted">${esc(s.concept)} · ${esc(s.author)}</div><div class="scale-meta">${esc(s.language)} · ${esc(s.status)}</div></div>`).join(''):'<div class="empty">Bu klasörde henüz ölçek yok.</div>';
-}
-function openScaleModal(id=null){
-document.getElementById('scaleEditId').value=id||'';
-document.getElementById('scaleModalTitle').textContent=id?'Ölçek kaydını düzenle':'Yeni ölçek kaydı';
-const fields={scName:'name',scConcept:'concept',scAuthor:'author',scLanguage:'language',scItemsCount:'itemCount',scDimensions:'dimensions',scDescription:'description',scArticleTitle:'articleTitle',scArticleText:'articleText',scReliability:'reliability',scValidity:'validity',scSource:'source',scFolder:'folder',scStatus:'status',scItems:'items',scNotes:'notes'};
-const s=id?scales.find(x=>x.id===id):{};
-Object.entries(fields).forEach(([el,key])=>document.getElementById(el).value=s?.[key]??(key==='language'?'Türkçe geliştirilmiş':key==='folder'?'Diğer':key==='status'?'İncelenecek':''));
+
+function openScaleModal(){
+editingScaleId=null;
+document.getElementById('scaleModalTitle').textContent='Yeni ölçek kaydı';
+['scName','scConcept','scAuthor','scItemsCount','scDimensions','scEvidence','scSource','scFolder','scDescription','scArticle','scItemText','scNotes'].forEach(id=>document.getElementById(id).value='');
+document.getElementById('scLanguage').selectedIndex=0;
+document.getElementById('scStatus').selectedIndex=0;
 document.getElementById('scaleModal').classList.remove('hidden');
 }
-function editCurrentScale(){openScaleModal(currentScaleId)}
+
+function editScale(id){
+const s=scales.find(x=>x.id===id);
+if(!s)return;
+editingScaleId=id;
+const fields={scName:'name',scConcept:'concept',scAuthor:'author',scItemsCount:'itemsCount',scDimensions:'dimensions',scEvidence:'evidence',scSource:'source',scFolder:'folder',scDescription:'description',scArticle:'article',scItemText:'itemText',scNotes:'notes'};
+Object.entries(fields).forEach(([el,k])=>document.getElementById(el).value=s[k]||'');
+document.getElementById('scLanguage').value=s.language||'Henüz doğrulanmadı';
+document.getElementById('scStatus').value=s.status||'İncelenecek';
+document.getElementById('scaleModalTitle').textContent='Ölçek kaydını düzenle';
+document.getElementById('scaleModal').classList.remove('hidden');
+}
+
 function saveScale(){
 const name=document.getElementById('scName').value.trim();
-const concept=document.getElementById('scConcept').value.trim();
-if(!name||!concept)return alert('Ölçek adı ve ölçtüğü kavram zorunludur.');
-const id=document.getElementById('scaleEditId').value;
-const old=id?scales.find(s=>s.id===id):null;
-const s={id:id||crypto.randomUUID(),name,concept,author:document.getElementById('scAuthor').value.trim(),language:document.getElementById('scLanguage').value,itemCount:document.getElementById('scItemsCount').value,dimensions:document.getElementById('scDimensions').value.trim(),description:document.getElementById('scDescription').value.trim(),articleTitle:document.getElementById('scArticleTitle').value.trim(),articleText:document.getElementById('scArticleText').value.trim(),reliability:document.getElementById('scReliability').value.trim(),validity:document.getElementById('scValidity').value.trim(),source:document.getElementById('scSource').value.trim(),folder:document.getElementById('scFolder').value,status:document.getElementById('scStatus').value,items:document.getElementById('scItems').value.trim(),notes:document.getElementById('scNotes').value.trim(),favorite:old?.favorite||false,createdAt:old?.createdAt||new Date().toISOString()};
-if(old)scales=scales.map(x=>x.id===id?s:x);else scales.push(s);
-closeModal('scaleModal');saveScales();
-if(currentScaleId===s.id)openScale(s.id);
+if(!name)return alert('Ölçek adını yazmalısın.');
+const record={
+name,
+concept:document.getElementById('scConcept').value.trim(),
+author:document.getElementById('scAuthor').value.trim(),
+language:document.getElementById('scLanguage').value,
+itemsCount:document.getElementById('scItemsCount').value,
+dimensions:document.getElementById('scDimensions').value.trim(),
+evidence:document.getElementById('scEvidence').value.trim(),
+source:document.getElementById('scSource').value.trim(),
+folder:document.getElementById('scFolder').value.trim(),
+status:document.getElementById('scStatus').value,
+description:document.getElementById('scDescription').value.trim(),
+article:document.getElementById('scArticle').value.trim(),
+itemText:document.getElementById('scItemText').value.trim(),
+notes:document.getElementById('scNotes').value.trim()
+};
+if(editingScaleId){
+const i=scales.findIndex(s=>s.id===editingScaleId);
+if(i>=0)scales[i]={...scales[i],...record};
+}else scales.push({id:crypto.randomUUID(),...record});
+editingScaleId=null;
+closeModal('scaleModal');
+saveScales();
 }
-function deleteCurrentScale(){
-if(!confirm('Bu ölçek kaydını silmek istiyor musun?'))return;
-scales=scales.filter(s=>s.id!==currentScaleId);
-currentScaleId=null;saveScales();showPage('scales');
-}
-function toggleScaleFavorite(){
-const s=scales.find(x=>x.id===currentScaleId);if(!s)return;
-s.favorite=!s.favorite;saveScales();openScale(currentScaleId);
-}
+
 function openScale(id){
-const s=scales.find(x=>x.id===id);if(!s)return;
-currentScaleId=id;currentScaleTab='overview';
-['dashboard','projectsPage','sourcesPage','detailPage','scalesPage','scaleComparisonPage'].forEach(x=>document.getElementById(x).classList.add('hidden'));
+activeScaleId=id;
+const s=scales.find(x=>x.id===id);
+if(!s)return;
+['dashboard','projectsPage','sourcesPage','detailPage','scalesPage','scaleComparePage'].forEach(x=>document.getElementById(x).classList.add('hidden'));
 document.getElementById('scaleDetailPage').classList.remove('hidden');
-document.getElementById('pageTitle').textContent=s.name;
-document.getElementById('pageSub').textContent='Ölçek profili ve akademik değerlendirme.';
-document.getElementById('topAdd').classList.add('hidden');
 document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page==='scales'));
 document.getElementById('scaleDetailTitle').textContent=s.name;
-document.getElementById('scaleDetailMeta').textContent=(s.author||'Yazar belirtilmemiş')+' · '+(s.concept||'Kavram belirtilmemiş');
-document.getElementById('scaleDetailPills').innerHTML=[s.language,s.status,s.folder].filter(Boolean).map(x=>`<span class="pill">${esc(x)}</span>`).join('');
-document.getElementById('scaleFavoriteButton').textContent=s.favorite?'★ Favorilerden çıkar':'☆ Favorilere ekle';
-document.querySelectorAll('#scaleTabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===currentScaleTab));
-renderScaleTab();
+document.getElementById('pageTitle').textContent=s.name;
+document.getElementById('pageSub').textContent='Ölçek profili ve akademik değerlendirme.';
+document.getElementById('topAdd').textContent='＋ Ölçek ekle';
+document.getElementById('topAdd').onclick=openScaleModal;
+renderScaleTab('overview');
 }
-document.querySelectorAll('#scaleTabs button').forEach(b=>b.addEventListener('click',()=>{
-currentScaleTab=b.dataset.tab;
-document.querySelectorAll('#scaleTabs button').forEach(x=>x.classList.toggle('active',x===b));
-renderScaleTab();
-}));
-function scaleValue(label,value){
-return `<div class="scale-metric"><span>${label}</span><strong>${value?esc(value):'Belirtilmemiş'}</strong></div>`;
+
+function renderScaleTab(tab){
+const s=scales.find(x=>x.id===activeScaleId);
+if(!s)return;
+const tabs=[['overview','Genel bakış'],['items','Madde bilgileri'],['article','Makale analizi'],['evidence','Psikometrik kanıt'],['sources','Kaynaklar'],['model','Araştırma modelim'],['notes','Kişisel notlar']];
+document.getElementById('scaleTabs').innerHTML=tabs.map(([k,v])=>`<button class="${tab===k?'active':''}" onclick="renderScaleTab('${k}')">${v}</button>`).join('');
+let content='';
+if(tab==='overview')content=`<div class="detail-box">
+<h3>Ölçtüğü kavram</h3><p class="muted">${esc(s.concept||'Belirtilmedi')}</p>
+<h3>Geliştirici / uyarlayan</h3><p class="muted">${esc(s.author||'Belirtilmedi')}</p>
+<h3>Boyutlar</h3><p class="muted">${esc(s.dimensions||'Belirtilmedi')}</p>
+<h3>Madde sayısı</h3><p class="muted">${esc(s.itemsCount||'Belirtilmedi')}</p>
+<h3>Türkçe uygunluğu</h3><p class="muted">${esc(s.language||'Doğrulanmadı')}</p>
+<h3>Açıklama</h3><p class="muted">${esc(s.description||'Henüz açıklama eklenmedi.')}</p>
+<h3>İnceleme durumu</h3><p class="muted">${esc(s.status||'İncelenecek')}</p></div>`;
+else if(tab==='items')content=`<div class="detail-box"><h3>Ölçek maddeleri</h3><p class="muted" style="white-space:pre-wrap">${esc(s.itemText||'Bu kayıtta ölçek madde metni bulunmuyor. Kaynakta yer almayan maddeler üretilmez.')}</p></div>`;
+else if(tab==='article')content=`<div class="detail-box"><h3>Makale analizi / araştırma notları</h3><p class="muted" style="white-space:pre-wrap">${esc(s.article||'Henüz makale analizi eklenmedi. Amaç, yöntem, örneklem, değişkenler, bulgular ve sınırlılıkları buraya kaydedebilirsin.')}</p></div>`;
+else if(tab==='evidence')content=`<div class="detail-box"><h3>Psikometrik kanıtlar</h3><p class="muted" style="white-space:pre-wrap">${esc(s.evidence||'Henüz güvenirlik veya geçerlik kanıtı girilmedi. Alfa, birleşik güvenirlik, faktör yapısı ve CFA sonuçlarını kaynak bilgisiyle ekleyebilirsin.')}</p></div>`;
+else if(tab==='sources')content=`<div class="detail-box"><h3>Kaynak bağlantısı</h3>${s.source?`<a style="color:#ff995d" href="${esc(s.source)}" target="_blank" rel="noopener">${esc(s.source)} ↗</a>`:'<p class="muted">Henüz kaynak bağlantısı eklenmedi.</p>'}</div>`;
+else if(tab==='model')content=`<div class="detail-box"><h3>Modeldeki rolü</h3><p class="muted">Bu ölçeği araştırma modelinde nasıl kullanabileceğini kişisel notlarına kaydedebilirsin. Bu sürüm otomatik model doğrulaması yapmaz.</p><p class="muted">Önerilen roller: bağımsız değişken, bağımlı değişken, aracı değişken, düzenleyici değişken veya kontrol değişkeni.</p></div>`;
+else content=`<div class="detail-box"><h3>Kişisel değerlendirme</h3><p class="muted" style="white-space:pre-wrap">${esc(s.notes||'Henüz kişisel not eklenmedi.')}</p><button class="btn small" onclick="editScale('${s.id}')">Notları ve ölçek kaydını düzenle</button></div>`;
+document.getElementById('scaleTabContent').innerHTML=content+`<div class="inline-actions"><button class="btn small" onclick="editScale('${s.id}')">Ölçeği düzenle</button><button class="btn small" onclick="deleteScale('${s.id}')">Ölçeği sil</button></div>`;
 }
-function renderScaleTab(){
-const s=scales.find(x=>x.id===currentScaleId);if(!s)return;
-const box=document.getElementById('scaleTabContent');
-if(currentScaleTab==='overview'){
-box.innerHTML=`<div class="scale-panel"><h3>Ölçeğin genel profili</h3><p>${esc(s.description||'Bu ölçeğin açıklaması henüz eklenmemiş.')}</p><div class="scale-grid">${scaleValue('Geliştiren',s.author)}${scaleValue('Madde sayısı',s.itemCount)}${scaleValue('Dil / uyarlama',s.language)}${scaleValue('Konu kümesi',s.folder)}</div><h3>Ölçek boyutları</h3><p>${esc(s.dimensions||'Boyut bilgisi henüz eklenmemiş.')}</p><h3>İlk değerlendirme</h3><p>${esc(s.status||'İncelenecek')}</p><div class="scale-note">Bu profil, senin eklediğin bilgilerden oluşur. Kaynakla doğrulanmamış bilgiler akademik kanıt olarak kabul edilmemelidir.</div></div>`;
-}
-if(currentScaleTab==='items'){
-box.innerHTML=`<div class="scale-panel"><h3>Ölçek maddeleri</h3>${s.items?`<p style="white-space:pre-wrap">${esc(s.items)}</p>`:'<p>Bu ölçeğin madde metinleri henüz kaydedilmemiş.</p>'}<div class="scale-note">Madde metinlerini yalnızca erişebildiğin kaynakta açıkça yer alıyorsa kaydet. Kaynakta bulunmayan maddeler oluşturulmaz; telif koruması bulunan maddeler için orijinal yayına başvur.</div></div>`;
-}
-if(currentScaleTab==='article'){
-box.innerHTML=`<div class="scale-panel"><h3>${esc(s.articleTitle||'Makale bilgisi eklenmemiş')}</h3><p style="white-space:pre-wrap">${esc(s.articleText||'Makalenin özeti veya tam metin inceleme notu henüz eklenmemiş.')}</p><div class="scale-note">Bu alan otomatik makale analizi yapmaz. Makalenin özeti veya kendi inceleme notlarını ekleyerek araştırma problemini, amacı, yöntemi, örneklemi, değişkenleri ve bulguları burada düzenleyebilirsin.</div><h3>Analiz ederken kullanabileceğin başlıklar</h3><ul class="scale-list"><li>Araştırma problemi ve amacı</li><li>Araştırma soruları ve hipotezler</li><li>Bağımsız, bağımlı ve aracı / düzenleyici değişkenler</li><li>Yöntem, desen ve örneklem</li><li>Kullanılan ölçüm araçları</li><li>Temel bulgular ve yazarların sonuçları</li><li>Sınırlılıklar ve kendi araştırmana katkısı</li></ul></div>`;
-}
-if(currentScaleTab==='evidence'){
-box.innerHTML=`<div class="scale-panel"><h3>Psikometrik kanıtlar</h3><div class="scale-grid">${scaleValue('Cronbach alfa / güvenirlik',s.reliability)}${scaleValue('Geçerlik / faktör yapısı',s.validity)}</div><h3>Kanıt değerlendirmesi</h3><p>Güvenirlik ve geçerlik bilgilerini ilgili makale, örneklem ve sayfa bilgisiyle birlikte değerlendir. Farklı çalışmalarda elde edilen katsayılar birbirinin yerine kullanılamaz.</p><div class="scale-note">Bu alandaki değerler senin girdiğin kayıtlardır. Kaynak ve sayfa doğrulaması yapılmadan doğrulanmış psikometrik sonuç olarak sunulmaz.</div></div>`;
-}
-if(currentScaleTab==='sources'){
-box.innerHTML=`<div class="scale-panel"><h3>Ölçeğin kaynakları</h3>${s.source?`<p><a href="${esc(s.source.startsWith('http')?s.source:'https://doi.org/'+s.source)}" target="_blank" rel="noopener">Kaynağı aç ↗</a></p>`:'<p>Henüz kaynak bağlantısı eklenmemiş.</p>'}<p class="muted">Makalenin DOI, orijinal geliştirme çalışması ve Türkçe uyarlama çalışması bağlantılarını bu alanda saklayabilirsin.</p></div>`;
-}
-if(currentScaleTab==='model'){
-box.innerHTML=`<div class="scale-panel"><h3>Araştırma modelindeki rolü</h3><p>Bu ölçeği hangi değişkeni ölçmek için kullanmayı planladığını seç.</p><div class="field"><label>Değişken rolü</label><select id="scaleModelRole" onchange="updateScaleModel()"><option value="">Henüz belirlenmedi</option><option value="Bağımsız değişken">Bağımsız değişken</option><option value="Bağımlı değişken">Bağımlı değişken</option><option value="Aracı değişken">Aracı değişken</option><option value="Düzenleyici değişken">Düzenleyici değişken</option><option value="Kontrol değişkeni">Kontrol değişkeni</option></select></div><div class="field"><label>Modeldeki değişken adı</label><input id="scaleModelName" placeholder="Örn. Algılanan içerik özgünlüğü" value="${esc(s.modelName||'')}"></div><button class="btn primary" onclick="updateScaleModel()">Model bilgisini kaydet</button><div class="scale-note">Bu rol, senin araştırma tasarımındaki kullanımını ifade eder; ölçeğin orijinal makaledeki rolüyle aynı olmak zorunda değildir.</div></div>`;
-document.getElementById('scaleModelRole').value=s.modelRole||'';
-}
-if(currentScaleTab==='notes'){
-box.innerHTML=`<div class="scale-panel"><h3>Kişisel değerlendirmem</h3><div class="field"><label>İnceleme durumu</label><select id="scaleNoteStatus"><option>İncelenecek</option><option>İnceleniyor</option><option>Uygun olabilir</option><option>Kullanılacak</option><option>Uygun değil</option></select></div><div class="field"><label>Kişisel notlar</label><textarea id="scaleNoteText" style="min-height:150px">${esc(s.notes||'')}</textarea></div><button class="btn primary" onclick="updateScaleNotes()">Notları kaydet</button></div>`;
-document.getElementById('scaleNoteStatus').value=s.status||'İncelenecek';
-}
-if(currentScaleTab==='map'){
-const related=scales.filter(x=>x.id!==s.id&&(norm(x.concept).includes(norm(s.concept))||norm(x.folder)===norm(s.folder)));
-box.innerHTML=`<div class="scale-panel"><h3>Kullanım haritası</h3><p><strong>${esc(s.name)}</strong></p><p>İlişkili kavram: ${esc(s.concept)}</p><p>Konu kümesi: ${esc(s.folder)}</p><h3>Aynı konu kümesindeki diğer ölçekler</h3>${related.length?related.map(x=>`<div class="scale-result" onclick="openScale('${x.id}')"><strong>${esc(x.name)}</strong><div class="muted">${esc(x.concept)}</div></div>`).join(''):'<p>Henüz ilişkili başka bir ölçek kaydı yok.</p>'}<div class="scale-note">İlişkiler, kayıtlarında yer alan kavram ve klasör bilgilerine göre gösterilir. Bu görünüm henüz makale atıflarından otomatik bir ağ üretmez.</div></div>`;
-}
-}
-function updateScaleModel(){
-const s=scales.find(x=>x.id===currentScaleId);if(!s)return;
-s.modelRole=document.getElementById('scaleModelRole').value;
-s.modelName=document.getElementById('scaleModelName').value.trim();
-saveScales();renderScaleTab();alert('Araştırma modeli bilgisi kaydedildi.');
-}
-function updateScaleNotes(){
-const s=scales.find(x=>x.id===currentScaleId);if(!s)return;
-s.status=document.getElementById('scaleNoteStatus').value;
-s.notes=document.getElementById('scaleNoteText').value.trim();
-saveScales();openScale(currentScaleId);alert('Kişisel notların kaydedildi.');
-}
-function openComparison(){
+
+function deleteScale(id){
+if(!confirm('Bu ölçek kaydını silmek istiyor musun?'))return;
+scales=scales.filter(s=>s.id!==id);
+selectedScales.delete(id);
+saveScales();
 showPage('scales');
+}
+
+function toggleScaleSelection(id){
+if(selectedScales.has(id))selectedScales.delete(id);
+else selectedScales.add(id);
+renderScaleResults();
+}
+
+function openComparison(){
+const chosen=scales.filter(s=>selectedScales.has(s.id));
+if(chosen.length<2){alert('Karşılaştırmak için en az iki ölçek seçmelisin.');return}
 ['dashboard','projectsPage','sourcesPage','detailPage','scalesPage','scaleDetailPage'].forEach(x=>document.getElementById(x).classList.add('hidden'));
-document.getElementById('scaleComparisonPage').classList.remove('hidden');
+document.getElementById('scaleComparePage').classList.remove('hidden');
 document.getElementById('pageTitle').textContent='Ölçek karşılaştırma';
-document.getElementById('pageSub').textContent='Ölçeklerin akademik özelliklerini yan yana değerlendir.';
-document.getElementById('topAdd').classList.add('hidden');
-document.getElementById('comparisonOutput').classList.add('hidden');
-document.getElementById('comparisonChoices').innerHTML=scales.length?scales.map(s=>`<label class="scale-check"><input type="checkbox" value="${s.id}"> ${esc(s.name)} <span class="muted">· ${esc(s.concept)}</span></label>`).join(''):'<div class="empty">Karşılaştırmak için önce ölçek kaydetmelisin.</div>';
+document.getElementById('pageSub').textContent='Seçtiğin ölçeklerin kayıtlı bilgileri.';
+document.getElementById('topAdd').textContent='＋ Ölçek ekle';
+document.getElementById('topAdd').onclick=openScaleModal;
+const rows=[['Kavram','concept'],['Geliştirici / uyarlayan','author'],['Türkçe uygunluğu','language'],['Madde sayısı','itemsCount'],['Boyutlar','dimensions'],['Psikometrik kanıt','evidence'],['Kaynak','source'],['İnceleme durumu','status']];
+document.getElementById('comparisonContent').innerHTML=`<div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;font-size:12px"><thead><tr><th style="padding:10px;text-align:left;border-bottom:1px solid #444">Özellik</th>${chosen.map(s=>`<th style="padding:10px;text-align:left;border-bottom:1px solid #444">${esc(s.name)}</th>`).join('')}</tr></thead><tbody>${rows.map(([label,key])=>`<tr><td style="padding:10px;border-bottom:1px solid #333;color:#ffad75">${label}</td>${chosen.map(s=>`<td style="padding:10px;border-bottom:1px solid #333;color:#bbb">${key==='source'&&s[key]?`<a style="color:#ff995d" href="${esc(s[key])}" target="_blank">Kaynak ↗</a>`:esc(s[key]||'Belirtilmedi')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
-function renderComparisonTable(){
-const ids=[...document.querySelectorAll('#comparisonChoices input:checked')].map(x=>x.value);
-if(ids.length<2)return alert('Karşılaştırmak için en az iki ölçek seçmelisin.');
-const chosen=ids.map(id=>scales.find(s=>s.id===id)).filter(Boolean);
-const rows=[['Kavram','concept'],['Geliştiren','author'],['Türkçe uygunluğu','language'],['Madde sayısı','itemCount'],['Boyutlar','dimensions'],['Güvenirlik','reliability'],['Geçerlik','validity'],['Konu kümesi','folder'],['İnceleme durumu','status'],['Kaynak','source']];
-document.getElementById('comparisonTable').innerHTML=`<table class="scale-table"><thead><tr><th>Özellik</th>${chosen.map(s=>`<th>${esc(s.name)}</th>`).join('')}</tr></thead><tbody>${rows.map(([label,key])=>`<tr><th>${label}</th>${chosen.map(s=>`<td>${key==='source'&&s[key]?`<a href="${esc(s[key].startsWith('http')?s[key]:'https://doi.org/'+s[key])}" target="_blank">Kaynağı aç</a>`:esc(s[key]||'Belirtilmemiş')}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-document.getElementById('comparisonOutput').classList.remove('hidden');
-}
+
+renderAll();
 renderScaleResults();
 renderScaleFolders();
 </script>
@@ -593,28 +613,38 @@ renderScaleFolders();
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL="https://btcuchdjzftfeftipcsk.supabase.co";
-const SUPABASE_KEY="BURAYA_MEVCUT_SB_PUBLISHABLE_ANAHTARINI_YAPISTIR";
-const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-</script>
 
-<script>
-// STEZLAB KULLANICI GİRİŞ VE KAYIT SİSTEMİ
+/* BURAYA MEVCUT SB_PUBLISHABLE ANAHTARINI YAPIŞTIR */
+const SUPABASE_KEY="BURAYA_MEVCUT_SB_PUBLISHABLE_ANAHTARINI_YAPISTIR";
+
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const authScreen=document.getElementById('authScreen');
 const loginPanel=document.getElementById('loginPanel');
 const registerPanel=document.getElementById('registerPanel');
 const authMessage=document.getElementById('authMessage');
+
 async function loadStezLabName(){
 const {data:{user}}=await supabaseClient.auth.getUser();
 if(!user)return;
 window.stezlabDisplayName=user.user_metadata?.display_name||'';
-if(window.stezlabDisplayName)document.getElementById('pageTitle').textContent=`Merhaba, ${window.stezlabDisplayName}.`;
+if(window.stezlabDisplayName){
+document.getElementById('pageTitle').textContent=`Merhaba, ${window.stezlabDisplayName}.`;
+document.getElementById('welcomeTitle').textContent=`Merhaba, ${window.stezlabDisplayName}. Araştırma alanına hoş geldin.`;
 }
+}
+
 document.getElementById('showRegister').onclick=()=>{
-loginPanel.style.display='none';registerPanel.style.display='block';authMessage.textContent='';
+loginPanel.style.display='none';
+registerPanel.style.display='block';
+authMessage.textContent='';
 };
+
 document.getElementById('showLogin').onclick=()=>{
-registerPanel.style.display='none';loginPanel.style.display='block';authMessage.textContent='';
+registerPanel.style.display='none';
+loginPanel.style.display='block';
+authMessage.textContent='';
 };
+
 document.getElementById('registerButton').onclick=async()=>{
 const name=document.getElementById('registerName').value.trim();
 const username=document.getElementById('registerUsername').value.trim().toLowerCase();
@@ -623,24 +653,39 @@ const password=document.getElementById('registerPassword').value;
 if(!name||!username||!email||!password){authMessage.textContent='Lütfen bütün alanları doldur.';return}
 if(password.length<6){authMessage.textContent='Şifren en az 6 karakter olmalı.';return}
 authMessage.textContent='Hesabın oluşturuluyor...';
-const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{username:username,display_name:name}}});
+const {data,error}=await supabaseClient.auth.signUp({
+email,password,
+options:{data:{username,display_name:name}}
+});
 if(error){authMessage.textContent=error.message;return}
-if(data.session){authMessage.textContent='Hesabın oluşturuldu!';authScreen.style.display='none'}
-else{authMessage.textContent='Kayıt başarılı! E-posta adresine gelen doğrulama bağlantısını kontrol et.'}
+if(data.session){
+authMessage.textContent='Hesabın oluşturuldu!';
+authScreen.style.display='none';
+await loadStezLabName();
+}else{
+authMessage.textContent='Kayıt başarılı! E-posta adresine gelen doğrulama bağlantısını kontrol et.';
+}
 };
+
 document.getElementById('loginButton').onclick=async()=>{
 const identity=document.getElementById('loginIdentity').value.trim();
 const password=document.getElementById('loginPassword').value;
 if(!identity||!password){authMessage.textContent='E-posta ve şifreni gir.';return}
-if(!identity.includes('@')){authMessage.textContent='Şimdilik e-posta adresiyle giriş yapabilirsin. Kullanıcı adıyla giriş için güvenli bağlantıyı ayrıca kuracağız.';return}
+if(!identity.includes('@')){
+authMessage.textContent='Şimdilik e-posta adresiyle giriş yapabilirsin. Kullanıcı adıyla giriş için güvenli bağlantıyı ayrıca kuracağız.';
+return;
+}
 authMessage.textContent='Giriş yapılıyor...';
 const {error}=await supabaseClient.auth.signInWithPassword({email:identity,password});
 if(error){authMessage.textContent='Giriş başarısız: '+error.message;return}
 authScreen.style.display='none';
 await loadStezLabName();
+showPage('dashboard');
 };
+
 document.getElementById('logoutButton').onclick=()=>document.getElementById('logoutModal').classList.remove('hidden');
 document.getElementById('cancelLogout').onclick=()=>document.getElementById('logoutModal').classList.add('hidden');
+
 document.getElementById('confirmLogout').onclick=async()=>{
 const {error}=await supabaseClient.auth.signOut();
 if(error){alert('Çıkış yapılamadı: '+error.message);return}
@@ -648,11 +693,17 @@ window.stezlabDisplayName='';
 document.getElementById('logoutModal').classList.add('hidden');
 authScreen.style.display='flex';
 };
+
 supabaseClient.auth.onAuthStateChange((event,session)=>{
-if(session){authScreen.style.display='none'}else{authScreen.style.display='flex'}
+if(session){authScreen.style.display='none'}
+else{authScreen.style.display='flex'}
 });
+
 supabaseClient.auth.getSession().then(({data:{session}})=>{
-if(session)loadStezLabName();
+if(session){
+authScreen.style.display='none';
+loadStezLabName();
+}
 });
 </script>
 </body>
