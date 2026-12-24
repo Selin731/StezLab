@@ -744,90 +744,192 @@ document.getElementById('topAdd').onclick=()=>openProjectModal();
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-const SUPABASE_URL="https://btcuchdjzftfeftipcsk.supabase.co";
+const SUPABASE_URL = "https://btcuchdjzftfeftipcsk.supabase.co";
 
-/* BURAYA MEVCUT SUPABASE PUBLISHABLE ANAHTARINI YAPIŞTIR */
-const SUPABASE_KEY="https://btcuchdjzftfeftipcsk.supabase.co/rest/v1/";
+/*
+  BURAYA SUPABASE DASHBOARD'DAN ALDIĞIN
+  sb_publishable_ İLE BAŞLAYAN ANAHTARI YAPIŞTIR.
+  Anahtarını kimseyle paylaşma.
+*/
+const SUPABASE_KEY = "sb_publishable_r3efGBd0o9yT7DrlM4HD-A_EEMOlB9R";
 
-const authScreen=document.getElementById('authScreen');
-const loginPanel=document.getElementById('loginPanel');
-const registerPanel=document.getElementById('registerPanel');
-const authMessage=document.getElementById('authMessage');
+const authScreen = document.getElementById("authScreen");
+const loginPanel = document.getElementById("loginPanel");
+const registerPanel = document.getElementById("registerPanel");
+const authMessage = document.getElementById("authMessage");
 
-if(!window.supabase){
-authMessage.textContent='Giriş servisi yüklenemedi. İnternet bağlantını kontrol et.';
-}else if(SUPABASE_KEY.startsWith('https://btcuchdjzftfeftipcsk.supabase.co/rest/v1/')){
-authMessage.textContent='Supabase anahtarını henüz eklemedin. Mevcut publishable anahtarını kod içindeki ilgili alana yapıştır.';
-}else{
-const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+if (!window.supabase) {
+  authMessage.textContent =
+    "Giriş servisi yüklenemedi. İnternet bağlantını kontrol et.";
+} else if (
+  SUPABASE_KEY === "BURAYA_PUBLISHABLE_KEY_YAPISTIR"
+) {
+  authMessage.textContent =
+    "Supabase publishable anahtarını henüz eklemedin.";
+} else {
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
 
-async function loadStezLabName(){
-const {data:{user}}=await supabaseClient.auth.getUser();
-if(!user)return;
-window.stezlabDisplayName=user.user_metadata?.display_name||'';
-if(window.stezlabDisplayName){
-document.getElementById('pageTitle').textContent=`Merhaba, ${window.stezlabDisplayName}.`;
-document.getElementById('welcomeTitle').textContent=`Merhaba, ${window.stezlabDisplayName}. Araştırma alanına hoş geldin.`;
-}
-}
+  async function loadStezLabName() {
+    const { data: { user }, error } =
+      await supabaseClient.auth.getUser();
 
-document.getElementById('showRegister').onclick=()=>{
-loginPanel.style.display='none';registerPanel.style.display='block';authMessage.textContent='';
-};
-document.getElementById('showLogin').onclick=()=>{
-registerPanel.style.display='none';loginPanel.style.display='block';authMessage.textContent='';
-};
+    if (error || !user) return;
 
-document.getElementById('registerButton').onclick=async()=>{
-const name=document.getElementById('registerName').value.trim();
-const username=document.getElementById('registerUsername').value.trim().toLowerCase();
-const email=document.getElementById('registerEmail').value.trim();
-const password=document.getElementById('registerPassword').value;
-if(!name||!username||!email||!password){authMessage.textContent='Lütfen bütün alanları doldur.';return}
-if(password.length<6){authMessage.textContent='Şifren en az 6 karakter olmalı.';return}
-authMessage.textContent='Hesabın oluşturuluyor...';
-const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{username,display_name:name}}});
-if(error){authMessage.textContent=error.message;return}
-if(data.session){
-authMessage.textContent='Hesabın oluşturuldu!';
-authScreen.style.display='none';await loadStezLabName();
-}else{
-authMessage.textContent='Kayıt başarılı! E-posta adresine gelen doğrulama bağlantısını kontrol et.';
-}
-};
+    window.stezlabDisplayName =
+      user.user_metadata?.display_name || "";
 
-document.getElementById('loginButton').onclick=async()=>{
-const identity=document.getElementById('loginIdentity').value.trim();
-const password=document.getElementById('loginPassword').value;
-if(!identity||!password){authMessage.textContent='E-posta ve şifreni gir.';return}
-if(!identity.includes('@')){
-authMessage.textContent='Şimdilik e-posta adresiyle giriş yapabilirsin. Kullanıcı adıyla giriş için güvenli bağlantıyı ayrıca kuracağız.';
-return;
-}
-authMessage.textContent='Giriş yapılıyor...';
-const {error}=await supabaseClient.auth.signInWithPassword({email:identity,password});
-if(error){authMessage.textContent='Giriş başarısız: '+error.message;return}
-authScreen.style.display='none';await loadStezLabName();showPage('dashboard');
-};
+    if (window.stezlabDisplayName) {
+      document.getElementById("pageTitle").textContent =
+        `Merhaba, ${window.stezlabDisplayName}.`;
 
-document.getElementById('logoutButton').onclick=()=>document.getElementById('logoutModal').classList.remove('hidden');
-document.getElementById('cancelLogout').onclick=()=>document.getElementById('logoutModal').classList.add('hidden');
-document.getElementById('confirmLogout').onclick=async()=>{
-const {error}=await supabaseClient.auth.signOut();
-if(error){alert('Çıkış yapılamadı: '+error.message);return}
-window.stezlabDisplayName='';
-document.getElementById('logoutModal').classList.add('hidden');
-authScreen.style.display='flex';
-};
-supabaseClient.auth.onAuthStateChange((event,session)=>{
-if(session){authScreen.style.display='none'}
-else{authScreen.style.display='flex'}
-});
-supabaseClient.auth.getSession().then(({data:{session}})=>{
-if(session){authScreen.style.display='none';loadStezLabName()}
-});
+      document.getElementById("welcomeTitle").textContent =
+        `Merhaba, ${window.stezlabDisplayName}. Araştırma alanına hoş geldin.`;
+    }
+  }
+
+  document.getElementById("showRegister").onclick = () => {
+    loginPanel.style.display = "none";
+    registerPanel.style.display = "block";
+    authMessage.textContent = "";
+  };
+
+  document.getElementById("showLogin").onclick = () => {
+    registerPanel.style.display = "none";
+    loginPanel.style.display = "block";
+    authMessage.textContent = "";
+  };
+
+  document.getElementById("registerButton").onclick = async () => {
+    const name =
+      document.getElementById("registerName").value.trim();
+
+    const username =
+      document.getElementById("registerUsername").value.trim().toLowerCase();
+
+    const email =
+      document.getElementById("registerEmail").value.trim();
+
+    const password =
+      document.getElementById("registerPassword").value;
+
+    if (!name || !username || !email || !password) {
+      authMessage.textContent = "Lütfen bütün alanları doldur.";
+      return;
+    }
+
+    if (password.length < 6) {
+      authMessage.textContent = "Şifren en az 6 karakter olmalı.";
+      return;
+    }
+
+    authMessage.textContent = "Hesabın oluşturuluyor...";
+
+    const { data, error } = await supabaseClient.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          username,
+          display_name: name
+        }
+      }
+    });
+
+    if (error) {
+      authMessage.textContent = error.message;
+      return;
+    }
+
+    if (data.session) {
+      authMessage.textContent = "Hesabın oluşturuldu!";
+      authScreen.style.display = "none";
+      await loadStezLabName();
+      showPage("dashboard");
+    } else {
+      authMessage.textContent =
+        "Kayıt başarılı! E-posta adresine gelen doğrulama bağlantısını kontrol et.";
+    }
+  };
+
+  document.getElementById("loginButton").onclick = async () => {
+    const identity =
+      document.getElementById("loginIdentity").value.trim();
+
+    const password =
+      document.getElementById("loginPassword").value;
+
+    if (!identity || !password) {
+      authMessage.textContent = "E-posta ve şifreni gir.";
+      return;
+    }
+
+    if (!identity.includes("@")) {
+      authMessage.textContent =
+        "Şimdilik e-posta adresiyle giriş yapabilirsin. Kullanıcı adıyla giriş için güvenli bağlantıyı ayrıca kuracağız.";
+      return;
+    }
+
+    authMessage.textContent = "Giriş yapılıyor...";
+
+    const { error } = await supabaseClient.auth.signInWithPassword({
+      email: identity,
+      password
+    });
+
+    if (error) {
+      authMessage.textContent =
+        "Giriş başarısız: " + error.message;
+      return;
+    }
+
+    authScreen.style.display = "none";
+    await loadStezLabName();
+    showPage("dashboard");
+  };
+
+  document.getElementById("logoutButton").onclick = () => {
+    document.getElementById("logoutModal").classList.remove("hidden");
+  };
+
+  document.getElementById("cancelLogout").onclick = () => {
+    document.getElementById("logoutModal").classList.add("hidden");
+  };
+
+  document.getElementById("confirmLogout").onclick = async () => {
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+      alert("Çıkış yapılamadı: " + error.message);
+      return;
+    }
+
+    window.stezlabDisplayName = "";
+    document.getElementById("logoutModal").classList.add("hidden");
+    authScreen.style.display = "flex";
+  };
+
+  supabaseClient.auth.onAuthStateChange((event, session) => {
+    if (session) {
+      authScreen.style.display = "none";
+    } else {
+      authScreen.style.display = "flex";
+    }
+  });
+
+  supabaseClient.auth.getSession().then(({ data: { session } }) => {
+    if (session) {
+      authScreen.style.display = "none";
+      loadStezLabName();
+    }
+  });
 }
 </script>
 </body>
+</html>
+
 </html>
