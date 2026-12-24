@@ -757,7 +757,7 @@ const authMessage=document.getElementById('authMessage');
 
 if(!window.supabase){
 authMessage.textContent='Giriş servisi yüklenemedi. İnternet bağlantını kontrol et.';
-}else if(SUPABASE_KEY.startsWith('BURAYA_')){
+}else if(SUPABASE_KEY.startsWith('https://btcuchdjzftfeftipcsk.supabase.co/rest/v1/')){
 authMessage.textContent='Supabase anahtarını henüz eklemedin. Mevcut publishable anahtarını kod içindeki ilgili alana yapıştır.';
 }else{
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
